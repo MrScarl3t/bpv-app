@@ -1,0 +1,237 @@
+{
+ "app": "bpv-elektro-pwa",
+ "versie": "1.4.2-pwa",
+ "build": "c438b902e307340d",
+ "files": [
+  {
+   "path": "data/app_config.json",
+   "size": 52,
+   "sha256": "133762c4bf9f7bea5847dea68e2ceec9d40976e4112c6ade6e9999f3c1539894"
+  },
+  {
+   "path": "data/boekjes_catalogus.json",
+   "size": 668,
+   "sha256": "314df90431ba292eaec1a00574796a80990a3ff057176450e5bf8b71630e6853"
+  },
+  {
+   "path": "data/bpv_schema.json",
+   "size": 547343,
+   "sha256": "7af5f8e6ed61a59d9fbac86454e397668bfeb329ca4930c7713a4d860d3696ab"
+  },
+  {
+   "path": "data/meta.json",
+   "size": 3451,
+   "sha256": "411a9508809bfa1b1691dffe8c78b00c2bbc1f3efe490eae6c87b08223064d41"
+  },
+  {
+   "path": "fonts/DejaVuSans-Bold.ttf",
+   "size": 704128,
+   "sha256": "b184b89e3c1075f22f6b71575b6fc20d4972b3cfd3b23322ca6fd596dcaef167"
+  },
+  {
+   "path": "fonts/DejaVuSans.ttf",
+   "size": 756072,
+   "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+  },
+  {
+   "path": "fonts/DejaVuSansMono.ttf",
+   "size": 340240,
+   "sha256": "602ec86b8948cfcd956482fe64f94c36c867770149ef2f791d4613f443bcecb3"
+  },
+  {
+   "path": "fonts/LICENSE_DEJAVU",
+   "size": 4816,
+   "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
+  },
+  {
+   "path": "icons/apple-touch-icon.png",
+   "size": 3352,
+   "sha256": "9db47c48c6f9aacdf14012239d3bc8355ff7f974f4b376561e3b2c523ab7439a"
+  },
+  {
+   "path": "icons/icon-192.png",
+   "size": 6846,
+   "sha256": "57efeab617cb1dccea0177428c891ef93a9a37940102c2cc23be829bb30340b1"
+  },
+  {
+   "path": "icons/icon-512.png",
+   "size": 20891,
+   "sha256": "2fc2f2402d14e2d412d042891c18ad1a73b705125ec84a04a8fb4474841bb273"
+  },
+  {
+   "path": "icons/icon-maskable-512.png",
+   "size": 10841,
+   "sha256": "b1fe26b1e2bd8871bba7e0dfa6d3389dc4a4525663d58d3229aab504e61e3511"
+  },
+  {
+   "path": "index.html",
+   "size": 1324,
+   "sha256": "a6af25aabec0812bef75a268b9fce8ce13bff56364aad56ce91a2597efeddf98"
+  },
+  {
+   "path": "manifest.webmanifest",
+   "size": 723,
+   "sha256": "6909c63cf083c90b185a8c69edd8bcf45fe0eb3a17482d516d56e9167f17ee07"
+  },
+  {
+   "path": "pwa/aiimport.js",
+   "size": 6520,
+   "sha256": "a7434979423fd2c48e6d09aa8adbcc8a81a1b915b7f5b5aa6f632e795ab99c1c"
+  },
+  {
+   "path": "pwa/api.js",
+   "size": 8403,
+   "sha256": "3d9ea2901c6193d0fefa131db7891b9cb5289437555ffd2cdb93e92a8cb42c13"
+  },
+  {
+   "path": "pwa/appdata.js",
+   "size": 3891,
+   "sha256": "fe475bc2d5b84e165fb65ea9583077d26a9f95a430cbc4b8ef87c2042a5a3e39"
+  },
+  {
+   "path": "pwa/backup.js",
+   "size": 5288,
+   "sha256": "169739c6c15e9be9a30096495f786e04e56973838f02209726bc2f45bfbe35df"
+  },
+  {
+   "path": "pwa/db.js",
+   "size": 3120,
+   "sha256": "585b938c2f9e0f48227ab683447e8304a1b816cb6765d0f18f1f3e91ceb0b58c"
+  },
+  {
+   "path": "pwa/docxexport.js",
+   "size": 10649,
+   "sha256": "12b4931c3d4b1c0bb540a5eec047ad2f7c83a10b0024efaa60e12d2fde495654"
+  },
+  {
+   "path": "pwa/gemini.js",
+   "size": 13044,
+   "sha256": "ed71e2951ff9d1429128c803c84d78348c401fb02e6f77955cb929a0fd7e8752"
+  },
+  {
+   "path": "pwa/home.js",
+   "size": 12698,
+   "sha256": "ff2848dc2cb692abda6e4815a1d5877208f69e07a24f8200ce8203df0d973bdd"
+  },
+  {
+   "path": "pwa/pwa.css",
+   "size": 1559,
+   "sha256": "95d814b44ce8696d2de557ad2cffdf9f0ba2942b17b807137a983e9c1b0994ae"
+  },
+  {
+   "path": "pwa/qrscan.js",
+   "size": 4161,
+   "sha256": "0ce68da337fb2bb58714d622ff0e25d7dee7e6a5e1e183f33469c689303a8bb0"
+  },
+  {
+   "path": "pwa/share.js",
+   "size": 2434,
+   "sha256": "443bbbfd9abe38b923e115df753d6479eda90232da9ee74743fb202d719e4e53"
+  },
+  {
+   "path": "pwa/store.js",
+   "size": 12148,
+   "sha256": "e45ef93b86e80b8205d28ad85050f9826a0040fc81610450b8a74db151a74c3a"
+  },
+  {
+   "path": "pwa/updater.js",
+   "size": 18772,
+   "sha256": "5e2d72a6b803fadb0414c2becde3ae772e68732402c291183086387378638a97"
+  },
+  {
+   "path": "pwa/vendor.js",
+   "size": 1236,
+   "sha256": "03bc73d5e04e3d9d1dd691346ced0a2d36d113d7e4323eaf85db65a69f6e2c38"
+  },
+  {
+   "path": "static/css/app.css",
+   "size": 11823,
+   "sha256": "f47e4eeeee26637a4b7ce67ba1cedeeb4408c3ed4dd0c55824bf7c50fa1e17af"
+  },
+  {
+   "path": "static/js/api.js",
+   "size": 197,
+   "sha256": "19979bec0d34c24d2a2e111280e43ad41cd75d30d145f266495a82c60f4d0779"
+  },
+  {
+   "path": "static/js/complete.js",
+   "size": 1881,
+   "sha256": "d4ccbec633d5068643be557b9f21512f5f19f504f7f090b9288a8839ad55af50"
+  },
+  {
+   "path": "static/js/dom.js",
+   "size": 3960,
+   "sha256": "2edf099738477f61d516a37fbc98bd6b53baf46a60d5101a4ae3caa081640bed"
+  },
+  {
+   "path": "static/js/main.js",
+   "size": 14344,
+   "sha256": "6114cf6539aec099df2bede3cc35a1908872bb03ff97d59138f546a643b2962c"
+  },
+  {
+   "path": "static/js/progress.js",
+   "size": 2182,
+   "sha256": "f85d4f4a55b68eb76d8356913845c55490186b9ca765fe972ccc8a8315437e9e"
+  },
+  {
+   "path": "static/js/render.js",
+   "size": 3968,
+   "sha256": "024548355d614344d12d3a87c71fd68939c37164423e3a9601f8f170cf9a9daa"
+  },
+  {
+   "path": "static/js/reset.js",
+   "size": 4038,
+   "sha256": "676144c38c7b20ea24c2114f3413031257f69adcc2cf6df6d0ff248138f55e71"
+  },
+  {
+   "path": "static/js/signature.js",
+   "size": 2007,
+   "sha256": "de95b313a0964a823d2de50f0d6bba33b51037cfc7f7e859a5ac236c3ba21059"
+  },
+  {
+   "path": "static/js/verslag.js",
+   "size": 17400,
+   "sha256": "3d1ae604783412cb1b38a76a69bf09dd39e2d8b07e15883daa800a0a90b4d9be"
+  },
+  {
+   "path": "static/js/werkvloer.js",
+   "size": 5374,
+   "sha256": "56eeb6b1013e867823c52400c64894644bab4a86c4aaad6b124f1e7ded3cb325"
+  },
+  {
+   "path": "static/js/widgets.js",
+   "size": 8106,
+   "sha256": "66619dfe115bb20ca72d0913334b2e9250fea6807c1fd33b2bf9fc3aa0e20458"
+  },
+  {
+   "path": "vendor/LICENSES.txt",
+   "size": 47613,
+   "sha256": "248597c06912f1f54c10df22e4e9c1a46ee1dd5f63a3169c4baa3223a80aa895"
+  },
+  {
+   "path": "vendor/docx.iife.js",
+   "size": 1073322,
+   "sha256": "1280b200b7384c883a64e524ec9281c09e92d3e0016d459d1f58a2c30b62ec0a"
+  },
+  {
+   "path": "vendor/fontkit.umd.min.js",
+   "size": 758440,
+   "sha256": "d8df561b9fba98e24f2e5130e40948809281bbbc55a20c412359f1a0a5eb35a6"
+  },
+  {
+   "path": "vendor/jsQR.js",
+   "size": 256885,
+   "sha256": "bc40c8a15196236b2314db0856f72ca0b49980cd5413b8c852a7349f5fee0859"
+  },
+  {
+   "path": "vendor/jszip.min.js",
+   "size": 97781,
+   "sha256": "7f839b2d4688b845c105ebf5d2f9803075f91ea0fe72bdaac176c3a04dd3d2c1"
+  },
+  {
+   "path": "vendor/pdf-lib.min.js",
+   "size": 525099,
+   "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f"
+  }
+ ]
+}

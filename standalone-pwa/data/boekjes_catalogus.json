@@ -1,0 +1,15 @@
+{
+ "versie": 1,
+ "uitleg": "Catalogus van BPV-boekjes voor de offline-app. Nieuw boekje: zet het schema (zelfde indeling als bpv_schema.json) in app/data/, voeg hier een entry toe en draai python app/tools/build_pwa.py. id: a-z, 0-9, _ (3-40 tekens), nooit wijzigen na uitrol (voortgang is aan het id gekoppeld).",
+ "boekjes": [
+  {
+   "id": "crebo_25736",
+   "titel": "BPV boek elektrotechniek crebo 25736 BBL — Eerste monteur elektrotechnische installaties niv. 3",
+   "crebo": "25736",
+   "leerweg": "BBL",
+   "niveau": 3,
+   "opleiding": "Eerste monteur elektrotechnische installaties in de gebouwde omgeving (niveau 3)",
+   "schema": "bpv_schema.json"
+  }
+ ]
+}
