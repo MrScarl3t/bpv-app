@@ -5,6 +5,7 @@ import { taskResetCard } from "./reset.js";
 import { renderWerkvloer } from "./werkvloer.js";
 import { TASK_ICON, STATUS_ICON } from "./icons.js";
 import { NEN_HASH, nenView } from "./nen.js";
+import { tabbar, topbar } from "./shell.js";
 import { renderVerslag } from "./verslag.js";
 import { showCompleteDialog } from "./complete.js";
 import { taskProgress, taskStatus, vragenProgress } from "./progress.js";
@@ -29,8 +30,16 @@ function applyTheme(t) {
   if (t === "auto") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = t;
   localStorage.setItem("bpv-theme", t);
-  const b = document.getElementById("theme-btn");
-  if (b) b.textContent = { auto: "🌓", light: "☀️", dark: "🌙" }[t];
+  document.querySelectorAll("[data-theme-opt]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeOpt === t)));
+}
+
+function themeCard() {
+  const cur = localStorage.getItem("bpv-theme") || "auto";
+  return h("section", { class: "card" },
+    h("h3", {}, "🎨 Weergave"),
+    h("div", { class: "segmented", role: "group", "aria-label": "Thema" },
+      [["auto", "🌓 Auto"], ["light", "☀️ Licht"], ["dark", "🌙 Donker"]].map(([t, label]) =>
+        h("button", { type: "button", "data-theme-opt": t, "aria-pressed": String(t === cur), onclick: () => applyTheme(t) }, label))));
 }
 
 // ---------------- opslaan ----------------
@@ -105,18 +114,6 @@ function versionFooter() {
 }
 
 // ---------------- views ----------------
-function topbar(title, { back, backLabel } = {}) {
-  return h("header", { class: "topbar" },
-    back ? h("a", { class: backLabel ? "icon-btn back-label" : "icon-btn", href: back, "aria-label": backLabel ? null : "Terug" }, backLabel || "←") : h("span", { class: "logo" }, "⚡"),
-    h("div", { class: "topbar-title" }, title),
-    h("span", { class: "ver-badge", title: "Versie" }, `v${(state.meta && state.meta.versie) || "?"}`),
-    h("span", { id: "save-ind", class: "save-ind" }),
-    h("button", { id: "theme-btn", class: "icon-btn", type: "button", "aria-label": "Thema",
-      onclick: () => applyTheme(THEMES[(THEMES.indexOf(localStorage.getItem("bpv-theme") || "auto") + 1) % 3]) }),
-    h("a", { class: "icon-btn", href: NEN_HASH, "aria-label": "NEN-zoeker", title: "NEN-zoeker" }, "📚"),
-    h("a", { class: "icon-btn", href: "#/instellingen", "aria-label": "Instellingen" }, "⚙️"));
-}
-
 function progressBar(pct) {
   return h("div", { class: "bar" }, h("div", { class: "bar-fill", style: `width:${pct}%` }));
 }
@@ -149,7 +146,7 @@ function renderDashboard() {
   });
 
   app.replaceChildren(
-    topbar("BPV Elektro", host ? { back: "#/", backLabel: "← Mijn boekjes" } : {}),
+    topbar("BPV Elektro", host ? { back: "#/" } : {}),
     h("main", { class: "container" },
       h("section", { class: "card hero" },
         h("div", { class: "row between" },
@@ -173,7 +170,8 @@ function renderDashboard() {
           h("div", { class: "task-title" }, `${TASK_ICON[st.nr] || "📋"} ${st.korte_titel}`),
           h("div", { class: "small muted" }, `${st.code} · p${st.boek_paginas}`),
           progressBar(p.pct),
-          h("div", { class: "small muted" }, `Verslag ${p.pct}% · klusvragen ${vragenProgress(st, state.progress.tasks[st.id]).filled}/${vragenProgress(st, state.progress.tasks[st.id]).required}`)))), versionFooter()));
+          h("div", { class: "small muted" }, `Verslag ${p.pct}% · klusvragen ${vragenProgress(st, state.progress.tasks[st.id]).filled}/${vragenProgress(st, state.progress.tasks[st.id]).required}`)))), versionFooter()),
+    tabbar("boekjes"));
   applyTheme(localStorage.getItem("bpv-theme") || "auto");
 }
 
@@ -193,10 +191,11 @@ function renderSettings() {
       location.hash = "#/";
     } catch (err) { toast(`Opslaan mislukt: ${err.message}`, 5000); }
   });
-  app.replaceChildren(topbar("Instellingen", { back: "#/" }),
+  app.replaceChildren(topbar("Instellingen"),
     h("main", { class: "container" },
       h("p", { class: "muted" }, "Eén keer invullen. Elk onderdeel neemt deze gegevens automatisch over (naam, begeleider, voorblad verslag)."),
-      form, api.settingsExtra ? api.settingsExtra() : null, versionFooter()));
+      form, themeCard(), api.settingsExtra ? api.settingsExtra() : null, versionFooter()),
+    tabbar("instellingen"));
   applyTheme(localStorage.getItem("bpv-theme") || "auto");
 }
 
@@ -241,13 +240,12 @@ function renderTask(id, tab) {
     api.putJSON(`./api/task/${id}`, { ...pre, prefill: true }).catch(() => ctx.save(pre));
   }
 
-  const tabs = h("nav", { class: "tabs tabs-3" },
+  const tabs = h("nav", { class: "tabs", "aria-label": "Opdracht" },
     h("a", { class: `tab ${tab === "werkvloer" ? "active" : ""}`, href: `#/task/${id}/werkvloer` }, "🔧 Werkvloer"),
-    h("a", { class: `tab ${tab === "verslag" ? "active" : ""}`, href: `#/task/${id}/verslag` }, "📝 Verslag"),
-    h("a", { class: "tab", href: NEN_HASH }, "📚 NEN-zoeker"));
+    h("a", { class: `tab ${tab === "verslag" ? "active" : ""}`, href: `#/task/${id}/verslag` }, "📝 Verslag"));
 
   app.replaceChildren(
-    topbar(`${st.id} · ${st.korte_titel}`, { back: DASH }),
+    topbar(`${st.id} · ${st.korte_titel}`, { back: DASH, right: [h("span", { id: "save-ind", class: "save-ind" })] }),
     h("main", { class: "container" },
       h("section", { class: "card" },
         h("div", { class: "small muted" }, `${st.code} · BPV-boek p${st.boek_paginas}`),
@@ -258,7 +256,8 @@ function renderTask(id, tab) {
             onclick: async () => { await ctx.save({ status: "klaar" }, true); showCompleteDialog(ctx); } }, "✅ Markeer als klaar"),
           h("button", { class: "btn btn-secondary", type: "button",
             onclick: async () => { await flush(id); api.downloadBlob(`./api/export/task/${id}/docx`, "", { share: true }); } }, "📄 Word (.docx)"))),
-      tabs, content, taskResetCard(ctx, () => renderTask(id, tab)), versionFooter()));
+      tabs, content, taskResetCard(ctx, () => renderTask(id, tab)), versionFooter()),
+    tabbar("boekjes"));
 
   if (tab === "verslag") renderVerslag(content, ctx); else renderWerkvloer(content, ctx);
   ctx.onChange();
@@ -269,8 +268,9 @@ function renderTask(id, tab) {
 async function renderNen(focus) {
   const regels = (await api.getJSON("./api/nen")).regels;
   app.replaceChildren(
-    topbar("📚 NEN-zoeker", { back: state.vanHash || DASH, backLabel: "← Terug" }),
-    h("main", { class: "container" }, nenView(regels, { focus }), versionFooter()));
+    topbar("NEN-zoeker", { back: state.vanHash || DASH }),
+    h("main", { class: "container" }, nenView(regels, { focus }), versionFooter()),
+    tabbar("nen"));
   applyTheme(localStorage.getItem("bpv-theme") || "auto");
   if (!focus) window.scrollTo(0, 0);
 }

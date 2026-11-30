@@ -1,7 +1,6 @@
 /* Alleen de offline-PWA: opstartscherm, "Mijn BPV-boekjes", QR-scanner. Bouwt op static/css/app.css. */
 a.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
 a.btn.block { display: flex; }
-.topbar .back-label { padding: 0 10px; font-weight: 600; white-space: nowrap; }
 .steps { display: flex; gap: 6px; margin: 10px 0 2px; }
 .steps span { flex: 1; height: 6px; border-radius: 99px; background: var(--secondary); }
 .steps span.on { background: var(--primary); }

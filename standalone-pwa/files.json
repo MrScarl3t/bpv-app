@@ -1,7 +1,7 @@
 {
  "app": "bpv-elektro-pwa",
- "versie": "1.5.1.0-pwa",
- "build": "4a63f0518785a81c",
+ "versie": "1.5.1.1-pwa",
+ "build": "7d7dd4cd10aac1b8",
  "files": [
   {
    "path": "data/BPV-Elektro-CA.crt",
@@ -21,12 +21,12 @@
   {
    "path": "data/bpv_schema.json",
    "size": 970051,
-   "sha256": "647e4b48cfd2ab5a0b0a99bebad777a24cd8e1679fa7e9e79dfe92d0628cfb68"
+   "sha256": "a81c6009789ee7f869c610d7f0190c38878ca647178d06c9595cab0b5359e4d0"
   },
   {
    "path": "data/meta.json",
    "size": 3453,
-   "sha256": "100e6445e5d6cd9f5da1681fee5f31319547dc2abd990e9461bf4d9f6f2046ea"
+   "sha256": "4de91b0370f320614a932bbcec00d41ccdb30ab9fcd01a05616836d28797cdef"
   },
   {
    "path": "data/nen_regels.json",
@@ -74,9 +74,14 @@
    "sha256": "b1fe26b1e2bd8871bba7e0dfa6d3389dc4a4525663d58d3229aab504e61e3511"
   },
   {
+   "path": "icons/logo.svg",
+   "size": 200,
+   "sha256": "8278bcc82199decf7a2ef1913b194e7800def37d202803f9d0f28df50415a138"
+  },
+  {
    "path": "index.html",
-   "size": 1324,
-   "sha256": "a6af25aabec0812bef75a268b9fce8ce13bff56364aad56ce91a2597efeddf98"
+   "size": 1435,
+   "sha256": "7f16ce3c1d8300eb6154d109af77447322f4cc424d2b90fdb7c59396c3a1c1c9"
   },
   {
    "path": "manifest.webmanifest",
@@ -120,13 +125,13 @@
   },
   {
    "path": "pwa/home.js",
-   "size": 13059,
-   "sha256": "79eb7403e14191de6d57a880f8748bf0c4ec4cd244ac3d7781778d18458cbb02"
+   "size": 12539,
+   "sha256": "b0de63b9493a2a6cb07eeb3ea66d8268ccd0eaafbfb156c816e395f2f2ab1126"
   },
   {
    "path": "pwa/pwa.css",
-   "size": 1785,
-   "sha256": "3d24528a353c851475418ff62a8e9a43c00d350f9bea41f8632b95719d4e7915"
+   "size": 1705,
+   "sha256": "f86bfaa9db2b340317de8d7a2f273e13266841f5dc54844f8590413e535d228b"
   },
   {
    "path": "pwa/qrscan.js",
@@ -140,8 +145,8 @@
   },
   {
    "path": "pwa/sharehub.js",
-   "size": 6192,
-   "sha256": "ee3f5ae4eb891bd2396be81a2d6491c0b35f4a41bcbca72a9e12c43c2e1bff49"
+   "size": 6106,
+   "sha256": "416c5109e581b54455beeff18c285ce5f55ff9e4e0634eecd42f31abaabd0be5"
   },
   {
    "path": "pwa/store.js",
@@ -160,8 +165,8 @@
   },
   {
    "path": "static/css/app.css",
-   "size": 13561,
-   "sha256": "47d607b5e025fe6c9c7110b395015fc582be2f6be0525918213636add5a84f2b"
+   "size": 18846,
+   "sha256": "868df4e9666962c693ca8cf87d0f0abd8296b9348b8c96269ac6ebe37cc0604f"
   },
   {
    "path": "static/js/api.js",
@@ -185,8 +190,8 @@
   },
   {
    "path": "static/js/main.js",
-   "size": 15306,
-   "sha256": "0f9062045801407651dadb1613489e24e4de36d1bd3f378eedfd0a1f5ecf83c1"
+   "size": 14963,
+   "sha256": "ce06ee1ccb9a407911f88860601a60396322d97b10a6b532fb95d66c35bf7024"
   },
   {
    "path": "static/js/nen.js",
@@ -207,6 +212,11 @@
    "path": "static/js/reset.js",
    "size": 4043,
    "sha256": "eae2cdf8c778f742779b780b673d6da99e365e425de17417f609795d251367b7"
+  },
+  {
+   "path": "static/js/shell.js",
+   "size": 1723,
+   "sha256": "f06a5f87ccb5d2d7cec2d8c5ae990c3861de6be7a15d35844e80ac0aa88bef38"
   },
   {
    "path": "static/js/signature.js",
@@ -269,5 +279,5 @@
    "sha256": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780"
   }
  ],
- "sig": "dkYsbJYSYOypvvDOrYwSSfTV6nvaoCHWQmR+E/pEdbRQjmJ0rePAmibJXgKrQt0betQnTyiGbUaouGjXnLT1+g=="
+ "sig": "x3ZSmfCq+9LUPYnVqkudbNPIVG1PvPMjmXos5/zl2aZZfKVuB7p795qmY/wgDQnJI9zMfXfSKdGnPJl5aRMGeg=="
 }

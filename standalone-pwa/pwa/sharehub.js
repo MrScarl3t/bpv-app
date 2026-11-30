@@ -3,6 +3,7 @@
 //   - De volledige app (uit de Service Worker-cache) of het CA-certificaat delen via AirDrop / Quick Share / WhatsApp.
 //   - Een ontvangen app-pakket (.zip) installeren: eerst verplicht een .zip-back-up (updater.installPackage).
 import { h, toast } from "../static/js/dom.js";
+import { tabbar, topbar } from "../static/js/shell.js";
 import { meta } from "./appdata.js";
 import { saveBlob } from "./share.js";
 import { appPackage, getConfig, gitPayload, installPackage } from "./updater.js";
@@ -31,10 +32,6 @@ export async function qrCanvas(text, label) {
   for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) if (qr.isDark(r, col)) g.fillRect((col + 4) * cell, (r + 4) * cell, cell, cell);
   return c;
 }
-
-const topbar = () => h("header", { class: "topbar" },
-  h("a", { class: "icon-btn", href: "#/", "aria-label": "Terug" }, "←"),
-  h("div", { class: "topbar-title" }, "📱 Deel app & QR"));
 
 async function qrBox(kind, text, label) {
   const box = h("div", { class: "qr-box", "data-qr": kind });
@@ -84,7 +81,7 @@ export async function renderShareHub(ctx) {
     if (f) busy(install, () => installPackage(f));
   });
 
-  ctx.app.replaceChildren(topbar(), h("main", { class: "container" },
+  ctx.app.replaceChildren(topbar("📱 Deel app & QR", { back: "#/" }), h("main", { class: "container" },
     h("section", { class: "card" },
       h("h3", {}, "📶 Installatie-QR (laptop-hotspot)"),
       h("p", { class: "small muted" }, "Laptop: start_hotspot_install.bat. Andere telefoon: eerst verbinden met de wifi BPV-Elektro (QR 1 op het laptopscherm), dan deze QR scannen met de camera."),
@@ -99,7 +96,8 @@ export async function renderShareHub(ctx) {
       h("h3", {}, "📥 Ontvangen app-pakket"),
       h("p", { class: "small muted" }, "Alleen een ondertekend BPV-pakket wordt geïnstalleerd. Eerst wordt automatisch een volledige back-up (.zip) gemaakt van je voortgang, foto's en handtekeningen."),
       install, file),
-    h("footer", { class: "app-footer small muted" }, `BPV Elektro v${m.versie || "?"}`)));
+    h("footer", { class: "app-footer small muted" }, `BPV Elektro v${m.versie || "?"}`)),
+    tabbar());
   window.scrollTo(0, 0);
 }
 

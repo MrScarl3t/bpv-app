@@ -2,6 +2,7 @@
 // main.js vraagt via host.route() eerst of de PWA een pad zelf afhandelt; het boekje-dashboard staat op host.dashboard.
 import { h, toast } from "../static/js/dom.js";
 import { taskProgress, taskStatus } from "../static/js/progress.js";
+import { tabbar, topbar } from "../static/js/shell.js";
 import { boekje, boekjes, meta, parseBoekje, schemaFor } from "./appdata.js";
 import { scanQr } from "./qrscan.js";
 import { renderShareHub, SHARE_HASH } from "./sharehub.js";
@@ -22,14 +23,6 @@ async function route(hash, ctx) {
 }
 
 const go = (ctx, hash) => { if (location.hash === hash) ctx.route(); else location.hash = hash; };
-
-function topbar(title, { back = null, settings = true } = {}) {
-  return h("header", { class: "topbar" },
-    back ? h("a", { class: "icon-btn", href: back, "aria-label": "Terug" }, "←") : h("span", { class: "logo" }, "⚡"),
-    h("div", { class: "topbar-title" }, title),
-    h("a", { class: "icon-btn", href: "#/nen", "aria-label": "NEN-zoeker", title: "NEN-zoeker" }, "📚"),
-    settings ? h("a", { class: "icon-btn", href: "#/instellingen", "aria-label": "Instellingen" }, "⚙️") : null);
-}
 
 async function footer() {
   const m = await meta().catch(() => ({}));
@@ -62,7 +55,7 @@ async function renderOnboarding(ctx) {
   const chosen = new Set(Object.keys(have).length ? Object.keys(have) : all.length ? [all[0].id] : []);
   const git = gitFields(cfg); // blijft bestaan tussen de stappen
 
-  const screen = (step, ...kids) => ctx.app.replaceChildren(topbar("BPV Elektro – welkom", { settings: false }),
+  const screen = (step, ...kids) => ctx.app.replaceChildren(topbar("BPV Elektro – welkom"),
     h("main", { class: "container" },
       h("div", { class: "steps", "aria-label": `Stap ${step} van 2` }, h("span", { class: "on" }), h("span", { class: step === 2 ? "on" : "" })),
       ...kids));
@@ -162,13 +155,13 @@ async function renderHome(ctx) {
   ctx.app.replaceChildren(topbar("Mijn BPV-boekjes"),
     h("main", { class: "container" },
       h("section", { class: "card profile-bar" },
-        h("div", {}, h("div", { class: "profile-name" }, profile.student_naam || "Student"), sub ? h("div", { class: "small muted" }, sub) : null),
-        h("a", { class: "btn btn-ghost small", href: "#/instellingen" }, "⚙️ Instellingen")),
+        h("div", {}, h("div", { class: "profile-name" }, profile.student_naam || "Student"), sub ? h("div", { class: "small muted" }, sub) : null)),
       cards,
       h("a", { class: "btn btn-secondary block", href: "#/toevoegen" }, "➕ BPV-boekje toevoegen"),
       h("button", { class: "btn btn-ghost block", type: "button", onclick: scanAndApply }, "📷 Scan update-QR"),
       h("a", { class: "btn btn-ghost block", href: SHARE_HASH }, "📱 Deel app & QR"),
-      await footer()));
+      await footer()),
+    tabbar("boekjes"));
   window.scrollTo(0, 0);
 }
 
@@ -235,5 +228,6 @@ async function renderAdd(ctx) {
       h("section", { class: "card" },
         h("p", { class: "small muted" }, "Een boekje_schema.json in dezelfde indeling als data/bpv_schema.json, met \"boekje\": { \"id\", \"titel\", \"crebo\" }."),
         h("button", { class: "btn btn-secondary block", type: "button", onclick: () => file.click() }, "📂 Boekje (.json) kiezen"), file),
-      await footer()));
+      await footer()),
+    tabbar("boekjes"));
 }
