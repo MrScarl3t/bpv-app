@@ -27,6 +27,7 @@ function topbar(title, { back = null, settings = true } = {}) {
   return h("header", { class: "topbar" },
     back ? h("a", { class: "icon-btn", href: back, "aria-label": "Terug" }, "←") : h("span", { class: "logo" }, "⚡"),
     h("div", { class: "topbar-title" }, title),
+    h("a", { class: "icon-btn", href: "#/nen", "aria-label": "NEN-zoeker", title: "NEN-zoeker" }, "📚"),
     settings ? h("a", { class: "icon-btn", href: "#/instellingen", "aria-label": "Instellingen" }, "⚙️") : null);
 }
 

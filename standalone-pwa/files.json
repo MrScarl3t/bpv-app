@@ -1,7 +1,7 @@
 {
  "app": "bpv-elektro-pwa",
- "versie": "1.5.0.0-pwa",
- "build": "71b7ac503e451f20",
+ "versie": "1.5.1.0-pwa",
+ "build": "4a63f0518785a81c",
  "files": [
   {
    "path": "data/BPV-Elektro-CA.crt",
@@ -20,13 +20,18 @@
   },
   {
    "path": "data/bpv_schema.json",
-   "size": 829256,
-   "sha256": "8964aaca80a726e2b568eae4f64233f299d41a470d1a602564a51e7fe4ca50f9"
+   "size": 970051,
+   "sha256": "647e4b48cfd2ab5a0b0a99bebad777a24cd8e1679fa7e9e79dfe92d0628cfb68"
   },
   {
    "path": "data/meta.json",
    "size": 3453,
-   "sha256": "5e66021bf90033c174afa2fe1629ba99427c4d6badcd7d7d3a45716db652a35c"
+   "sha256": "100e6445e5d6cd9f5da1681fee5f31319547dc2abd990e9461bf4d9f6f2046ea"
+  },
+  {
+   "path": "data/nen_regels.json",
+   "size": 22320,
+   "sha256": "94ea83603d14c51ed6b4abe6b4ae20d91a0c1395f97abb9aa5ed19e94442faa0"
   },
   {
    "path": "fonts/DejaVuSans-Bold.ttf",
@@ -85,13 +90,13 @@
   },
   {
    "path": "pwa/api.js",
-   "size": 8459,
-   "sha256": "8e62f6f887178e94d85163e7e02d390fe8ac92c08cdef6693575fe350d2d31e6"
+   "size": 8515,
+   "sha256": "aeb77c8c381100f8386359d64b1bd5dafdce21bfc604ed639e0f29cbb4b93d30"
   },
   {
    "path": "pwa/appdata.js",
-   "size": 3846,
-   "sha256": "05eb8a3b2b1ac3a921999c173754a9c366dfe1fffdc3e5617b0d6473dcda3626"
+   "size": 3985,
+   "sha256": "64a42817f96d9e46f2b32f8002221c5f71c85adfe40a09105fa47d5b64e4a02a"
   },
   {
    "path": "pwa/backup.js",
@@ -110,13 +115,13 @@
   },
   {
    "path": "pwa/gemini.js",
-   "size": 14253,
-   "sha256": "2e3632bfd9f9175a056c9d2ecb51fc2ed1a22e5c1e1d3e473efcae13b1bda515"
+   "size": 15669,
+   "sha256": "7ea202d507c0c5e80713669828529bd9e3ab32eb0b899ada389b0bfb2a8152c6"
   },
   {
    "path": "pwa/home.js",
-   "size": 12952,
-   "sha256": "25a7dc58526d694f221700acaf8731844d21fe284816d252f8afc2e531ab443c"
+   "size": 13059,
+   "sha256": "79eb7403e14191de6d57a880f8748bf0c4ec4cd244ac3d7781778d18458cbb02"
   },
   {
    "path": "pwa/pwa.css",
@@ -155,8 +160,8 @@
   },
   {
    "path": "static/css/app.css",
-   "size": 12367,
-   "sha256": "f0ac9418665243f164b9f00d925968db28574c847fc9d95ec08c683e338cce44"
+   "size": 13561,
+   "sha256": "47d607b5e025fe6c9c7110b395015fc582be2f6be0525918213636add5a84f2b"
   },
   {
    "path": "static/js/api.js",
@@ -180,8 +185,13 @@
   },
   {
    "path": "static/js/main.js",
-   "size": 14504,
-   "sha256": "01b0e23811062dcea94c5071e55a73b6b8e2b1c6b24860d65d9476ee831213b6"
+   "size": 15306,
+   "sha256": "0f9062045801407651dadb1613489e24e4de36d1bd3f378eedfd0a1f5ecf83c1"
+  },
+  {
+   "path": "static/js/nen.js",
+   "size": 5528,
+   "sha256": "f76172cf3dfec154051c35fbdca364e850d137baac90b2de20381c389d020c2d"
   },
   {
    "path": "static/js/progress.js",
@@ -210,8 +220,8 @@
   },
   {
    "path": "static/js/voorbeelden.js",
-   "size": 4082,
-   "sha256": "561c5aa710ac1dfa1f8b464d1263b4a5b1bba3ed7658a6255c613cfc59f63404"
+   "size": 4494,
+   "sha256": "4204e15114ee356b9298ff752c81cd54156ec11b648d17a93aed2b8b6e4038fe"
   },
   {
    "path": "static/js/werkvloer.js",
@@ -259,5 +269,5 @@
    "sha256": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780"
   }
  ],
- "sig": "UI5xgx7Ayyld6DkW80tAgnSnlTBujDjLUsU0KUCYq+Oo8nqMYUpsKvQrrM4Xr8RFWb3C8vHU8kCqoj7WNfmJXA=="
+ "sig": "dkYsbJYSYOypvvDOrYwSSfTV6nvaoCHWQmR+E/pEdbRQjmJ0rePAmibJXgKrQt0betQnTyiGbUaouGjXnLT1+g=="
 }

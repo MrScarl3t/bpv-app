@@ -14,6 +14,8 @@ function json(path) {
 export const meta = () => json("./data/meta.json");
 /** { repo, branch } – bij de build gedetecteerde GitHub-repo (nooit een token). */
 export const appConfig = () => json("./data/app_config.json").catch(() => ({ repo: "", branch: "main" }));
+/** { regels: [...] } – de 📚 NEN-zoeker (app/data/nen_regels.json). */
+export const nenRegels = () => json("./data/nen_regels.json");
 const catalog = () => json("./data/boekjes_catalogus.json");
 
 /** Alle beschikbare boekjes: catalogus + zelf toegevoegde (eigen: true). */

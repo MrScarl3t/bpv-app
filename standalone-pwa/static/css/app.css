@@ -194,3 +194,23 @@ details.paste textarea { margin: 6px 0; font-family: ui-monospace, Consolas, mon
 .vb-list, .vb-steps { margin: 4px 0 0; padding-left: 20px; }
 .vb-steps li { margin: 8px 0; }
 .vb-steps li p { margin: 2px 0 0; }
+
+/* NEN-zoeker + NEN-badges */
+.nen-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.nen-badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: .8rem; font-weight: 600; text-decoration: none;
+  background: var(--secondary); color: var(--secondary-text); border: 1px solid var(--border); }
+.nen-badge:active { filter: brightness(.92); }
+.nen-block { margin: 10px 0; padding: 8px 10px; border-radius: 10px; border: 1px dashed var(--border); }
+.nen-block h4 { margin: 0 0 6px; }
+.nen-why { list-style: none; margin: 0; padding: 0; }
+.nen-why li { margin: 6px 0; }
+.nen-filters { margin: 10px 0 4px; }
+.nen-card .nen-norm { font-size: .8rem; font-weight: 700; color: var(--primary); }
+.nen-card h3 { margin: 4px 0 6px; }
+.nen-label { font-size: .75rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); font-weight: 700; margin-top: 8px; }
+.nen-card p { margin: 2px 0 6px; }
+.nen-eis { border-left: 4px solid var(--accent); padding-left: 10px; margin: 8px 0; }
+.nen-focus { outline: 3px solid var(--primary); }
+.vb-tip { margin: 2px 0 0; color: var(--muted); }
+.vb-tips li { margin: 4px 0; }
+.tabs.tabs-3 { grid-template-columns: 1fr 1fr 1fr; }

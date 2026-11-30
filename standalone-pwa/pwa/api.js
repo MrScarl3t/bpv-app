@@ -2,7 +2,7 @@
 // maar alles draait lokaal op het apparaat (IndexedDB + exports in de browser). Geen server nodig.
 import { toast } from "../static/js/dom.js";
 import { importAnswer } from "./aiimport.js";
-import { meta, schemaFor } from "./appdata.js";
+import { meta, nenRegels, schemaFor } from "./appdata.js";
 import { backupName, exportZip, importZip } from "./backup.js";
 import { buildFullDocx, buildTaskDocx } from "./docxexport.js";
 import { buildPdf, buildText } from "./gemini.js";
@@ -81,6 +81,7 @@ async function route(method, path, body) {
   let m;
   if (method === "GET") {
     if (p === "api/schema") return schema();
+    if (p === "api/nen") return nenRegels();
     if (p === "api/progress") return store.load();
     if (p === "api/settings") return (await store.load()).settings;
     if (p === "api/ai/status") return { beschikbaar: false, model: null };

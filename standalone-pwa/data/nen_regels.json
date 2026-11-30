@@ -1,0 +1,181 @@
+{
+  "_uitleg": "Bron voor de 📚 NEN-zoeker (offline). groep = nen1010 | nen3140 | npr5310 (filterknoppen); bijzonder = true voor bijzondere ruimten (badkamer, buiten, laadpunt). betekenis = uitleg op de klus in B2-taal, eis = grenswaarde (leeg als er geen is), trefwoorden = extra zoektermen. id's niet wijzigen: vragen.json verwijst ernaar. Daarna: python app/tools/build_schema.py",
+  "versie": 1,
+  "regels": [
+    {
+      "id": "n3140_5stappen", "norm": "NEN 3140 (NEN-EN 50110-1)", "rubriek": "Veilig werken – spanningsloos", "groep": "nen3140", "bijzonder": false,
+      "titel": "De 5 veilige stappen voor spanningsloos werken",
+      "betekenis": "Voordat je aan een installatie werkt, maak je hem altijd in dezelfde volgorde spanningsloos: 1) vrijschakelen, 2) beveiligen tegen herinschakelen (hangslot + label), 3) spanningsloosheid vaststellen met een 2-polige spanningzoeker (eerst op een bekende bron testen, daarna meten, daarna nog eens testen), 4) aarden en kortsluiten als dat nodig is, 5) naastgelegen delen onder spanning afschermen. Sla geen stap over, ook niet bij een 'klein klusje'.",
+      "eis": "Alle 5 stappen, in deze volgorde; meting L-N, L-PE en N-PE = 0 V; zoeker getest vóór én na de meting.",
+      "trefwoorden": ["5 stappen", "vijf stappen", "spanningsloos", "vrijschakelen", "vergrendelen", "hangslot", "duspol", "spanningzoeker", "lockout", "veilig werken"]
+    },
+    {
+      "id": "n3140_aanwijzingen", "norm": "NEN 3140 (NEN-EN 50110-1)", "rubriek": "Veilig werken – aanwijzingen", "groep": "nen3140", "bijzonder": false,
+      "titel": "Aanwijzingen (VOP, VP, IV) en werken onder spanning",
+      "betekenis": "Wie wat mag, hangt af van je aanwijzing. VOP = voldoende onderricht persoon (mag eenvoudig werk onder toezicht), VP = vakbekwaam persoon (mag zelfstandig werken), IV = installatieverantwoordelijke (bepaalt of er onder spanning gewerkt mag worden). Werken onder spanning is een uitzondering: alleen als spanningsloos werken echt niet kan, met een schriftelijke opdracht, een geschoolde VP en de juiste PBM.",
+      "eis": "Werken onder spanning alleen met aanwijzing van de IV; verplicht: spanningsvaste handschoenen, gelaatsscherm/bril, vlamvertragende kleding en geïsoleerd gereedschap (1000 V).",
+      "trefwoorden": ["vop", "vp", "iv", "aanwijzing", "wos", "werken onder spanning", "installatieverantwoordelijke", "vakbekwaam", "voldoende onderricht", "pbm", "handschoenen"]
+    },
+    {
+      "id": "n3140_inspectie", "norm": "NEN 3140 (NEN-EN 50110-1)", "rubriek": "Veilig werken – arbeidsmiddelen", "groep": "nen3140", "bijzonder": false,
+      "titel": "Inspectie van arbeidsmiddelen en meetinstrumenten",
+      "betekenis": "Controleer je gereedschap en meetinstrumenten vóór gebruik: kijk naar beschadigde snoeren en isolatie, scheuren in de behuizing en of de testsnoeren intact zijn. Controleer de keuringssticker: is die nog geldig? Een installatietester of spanningzoeker zonder geldige kalibratie/keuring mag je niet gebruiken voor een officiële meting.",
+      "eis": "Geldige keuring/kalibratie (sticker met datum); geen zichtbare schade aan snoeren, isolatie of behuizing; spanningzoeker functioneel getest.",
+      "trefwoorden": ["keuring", "sticker", "kalibratie", "arbeidsmiddel", "meetinstrument", "visuele controle", "snoer", "isolatie", "gereedschap", "installatietester"]
+    },
+    {
+      "id": "n3140_lmra", "norm": "NEN 3140 (NEN-EN 50110-1)", "rubriek": "Veilig werken – voorbereiding", "groep": "nen3140", "bijzonder": false,
+      "titel": "Werkvoorbereiding en LMRA (laatste minuut risicoanalyse)",
+      "betekenis": "Vlak voor je begint, loop je de werkplek rond en vraag je jezelf: wat kan hier misgaan en wat doe ik daaraan? Denk aan onbekende groepen, oude bedrading, vocht, werken op hoogte en mensen die in de buurt zijn. Noteer wat je ziet en pas je plan aan. Overleg met de bewoner of opdrachtgever over de stroomloze tijd.",
+      "eis": "LMRA vóór elke klus, met de risico's en maatregelen vastgelegd (kaart of werkbon).",
+      "trefwoorden": ["lmra", "risicoanalyse", "werkvoorbereiding", "risico", "werkplek", "veiligheid", "bewoner", "werkbon"]
+    },
+    {
+      "id": "n3140_eerstehulp", "norm": "NEN 3140 (NEN-EN 50110-1)", "rubriek": "Veilig werken – noodsituaties", "groep": "nen3140", "bijzonder": false,
+      "titel": "Eerste hulp bij een elektrische schok",
+      "betekenis": "Bij een ongeluk met elektriciteit: maak eerst de spanning weg (stekker, groep of hoofdschakelaar) voordat je het slachtoffer aanraakt. Bel direct 112, start zo nodig reanimatie en meld de brandweer als er brand is. Elk slachtoffer van een schok gaat voor controle naar de arts, ook als hij zich goed voelt.",
+      "eis": "Eerst spanning weg, dan hulp; 112 bellen; BHV/EHBO-middelen en reanimatie-instructie bekend op de werkplek.",
+      "trefwoorden": ["eerste hulp", "elektrische schok", "112", "reanimatie", "ongeluk", "noodsituatie", "bhv", "ehbo", "calamiteit"]
+    },
+    {
+      "id": "n1010_volgorde", "norm": "NEN 1010", "rubriek": "Rubriek 61 – Inspectie en beproeving", "groep": "nen1010", "bijzonder": false,
+      "titel": "Volgorde van inspectie en beproeving",
+      "betekenis": "Je keurt een installatie altijd in dezelfde volgorde: eerst een visuele controle (kast, kabels, klemmen, labels, juiste beveiligingen), daarna de metingen zonder spanning (doorgang beschermingsleiding, isolatieweerstand), en pas als die goed zijn de metingen met spanning (aardlek, lusimpedantie, polariteit, draaiveld). Zo meet je niets onder spanning wat nog fout kan zijn.",
+      "eis": "1) visueel, 2) zonder spanning meten, 3) met spanning meten; alle waarden in het meetprotocol.",
+      "trefwoorden": ["inspectie", "beproeving", "volgorde", "keuring", "visueel", "meten", "meetprotocol", "oplevering", "rubriek 61", "60364-6"]
+    },
+    {
+      "id": "n1010_rpe", "norm": "NEN 1010", "rubriek": "Rubriek 61 – Doorgang beschermingsleiding", "groep": "nen1010", "bijzonder": false,
+      "titel": "Doorgang van de beschermingsleiding (R_PE)",
+      "betekenis": "Meet met de installatietester (minstens 200 mA) of de aardleiding (PE) overal goed doorverbonden is: van de groepenkast naar elke wandcontactdoos, naar metalen delen (armaturen, kasten, leidingen) en naar de aardrail in de kast. Een hoge waarde betekent een losse of slechte verbinding en dus geen veilige afschakeling bij een fout.",
+      "eis": "Richtwaarde R_PE < 1 Ω; bij korte groepen (≤ 20 m, 2,5 mm²) verwacht je ca. 0,1–0,5 Ω. Elk punt apart meten en noteren.",
+      "trefwoorden": ["rpe", "r_pe", "pe", "aarde", "aardleiding", "beschermingsleiding", "doorgang", "continuïteit", "wcd", "200 ma", "doorgangsmeting"]
+    },
+    {
+      "id": "n1010_riso", "norm": "NEN 1010", "rubriek": "Rubriek 61 – Isolatieweerstand", "groep": "nen1010", "bijzonder": false,
+      "titel": "Isolatieweerstand (R_iso)",
+      "betekenis": "Meet zonder spanning of de isolatie van de kabels nog goed is. Schakel de groep uit, haal lampen en apparaten los (elektronica kan kapotgaan) en meet bij 500 V DC tussen fase en aarde, nul en aarde en fase en nul. Een lage waarde wijst op vocht, beschadigde kabel of een foutief apparaat.",
+      "eis": "R_iso ≥ 1,0 MΩ bij 500 V DC (230/400 V-circuits); nieuwe kabel geeft meestal > 100 MΩ.",
+      "trefwoorden": ["riso", "r_iso", "isolatieweerstand", "isolatie", "500 v", "megaohm", "mω", "megger", "vocht", "lek", "isolatiemeting"]
+    },
+    {
+      "id": "n1010_rcd", "norm": "NEN 1010", "rubriek": "Rubriek 61 – Aardlekschakelaar", "groep": "nen1010", "bijzonder": false,
+      "titel": "Aardlekschakelaar testen (I_Δn en uitschakeltijd)",
+      "betekenis": "Een aardlekschakelaar van 30 mA (type A) moet vallen als er stroom naar aarde lekt. Je test twee dingen: bij welke stroom hij uitschakelt (rampmeting) en hoe snel hij valt. Druk daarna altijd ook de testknop in. Laat de bewoner weten dat hij de testknop regelmatig gebruikt.",
+      "eis": "Uitschakelstroom tussen 15 en 30 mA (0,5–1 × I_Δn); uitschakeltijd ≤ 300 ms bij 1 × I_Δn en ≤ 40 ms bij 5 × I_Δn.",
+      "trefwoorden": ["aardlek", "aardlekschakelaar", "rcd", "idn", "i_δn", "30 ma", "type a", "uitschakeltijd", "300 ms", "40 ms", "testknop", "rampmeting"]
+    },
+    {
+      "id": "n1010_zs", "norm": "NEN 1010", "rubriek": "Rubriek 61 – Lusimpedantie, polariteit, draaiveld", "groep": "nen1010", "bijzonder": false,
+      "titel": "Lusimpedantie (Z_s), polariteit en draaiveld",
+      "betekenis": "Z_s laat zien of de installatie bij een kortsluiting genoeg stroom doorlaat om de automaat snel te laten vallen. Polariteit controleert dat fase en nul niet verwisseld zijn (fase op de schakelaar, nul niet geschakeld). Bij 3-fase controleer je het draaiveld (rechtsdraaiend L1-L2-L3), zeker bij motoren, kookplaten en laadpunten.",
+      "eis": "Uitschakeling binnen 0,4 s: Z_s ≤ 230 V / (5 × I_n) voor B-automaat (B16 → ≤ 2,87 Ω; B10 → ≤ 4,6 Ω; C16 → ≤ 1,44 Ω); fase/nul niet verwisseld; draaiveld rechts.",
+      "trefwoorden": ["zs", "z_s", "lusimpedantie", "kortsluiting", "kortsluitstroom", "polariteit", "fase", "nul", "draaiveld", "3-fase", "automaat", "b16", "c16"]
+    },
+    {
+      "id": "n1010_aanvullend30", "norm": "NEN 1010", "rubriek": "Rubriek 41 en 53 – Aanvullende bescherming", "groep": "nen1010", "bijzonder": false,
+      "titel": "Aanvullende bescherming met aardlek ≤ 30 mA",
+      "betekenis": "In een woning moeten alle wandcontactdozen tot 32 A en de verlichting achter een aardlekbeveiliging van maximaal 30 mA zitten. Dit beschermt mensen tegen een elektrische schok bij een fout of een beschadigde kabel. Bij renovatie of uitbreiding geldt dit voor de groepen die je aanlegt of aanpast.",
+      "eis": "Alle WCD ≤ 32 A en verlichting in woningen: aardlek I_Δn ≤ 30 mA.",
+      "trefwoorden": ["aardlek", "30 ma", "aanvullende bescherming", "wcd", "wandcontactdoos", "verlichting", "woning", "rubriek 41", "rubriek 53", "32 a"]
+    },
+    {
+      "id": "n1010_kast", "norm": "NEN 1010", "rubriek": "Rubriek 53 – Schakel- en verdeelinrichtingen", "groep": "nen1010", "bijzonder": false,
+      "titel": "Indeling groepenkast en hoofdschakelaar",
+      "betekenis": "Een goede groepenkast heeft een hoofdschakelaar, aardlekken die logisch over de groepen zijn verdeeld en een duidelijke, actuele groepenverklaring. Hang niet te veel groepen achter één aardlek: als hij valt, valt dan ook alles. Leg de verdeling zo dat belangrijke groepen (koelkast, verwarming) niet met een natte ruimte samen vallen.",
+      "eis": "Hoofdschakelaar aanwezig; max. 4 eindgroepen per 2-polige aardlekschakelaar; actuele groepenverklaring in of bij de kast.",
+      "trefwoorden": ["groepenkast", "groepenverklaring", "hoofdschakelaar", "aardlek", "4 groepen", "verdeelinrichting", "kast", "indeling", "meterkast"]
+    },
+    {
+      "id": "n1010_selectiviteit", "norm": "NEN 1010", "rubriek": "Rubriek 53 – Selectiviteit", "groep": "nen1010", "bijzonder": false,
+      "titel": "Selectiviteit van beveiligingen",
+      "betekenis": "Bij een fout moet alleen de beveiliging vallen die er het dichtst bij zit: de eindgroep, niet de hoofdzekering. Kies daarom de hoofdzekering of hoofdautomaat zwaarder dan de automaten daarachter. Zo valt bij een kortsluiting op één groep niet de hele woning uit.",
+      "eis": "Vuistregel: hoofdbeveiliging minstens factor 1,6 groter dan de eindgroep, of 2 stappen hoger in de normreeks (bijv. 25 A hoofd ↔ B10/B16 eindgroep).",
+      "trefwoorden": ["selectiviteit", "hoofdzekering", "eindgroep", "automaat", "uitval", "kortsluiting", "factor 1,6", "beveiliging", "zekering"]
+    },
+    {
+      "id": "n1010_kleuren", "norm": "NEN 1010", "rubriek": "Rubriek 51 en 52 – Kleuren en kabelkeuze", "groep": "nen1010", "bijzonder": false,
+      "titel": "Draadkleuren en kabelkeuze",
+      "betekenis": "Gebruik de vaste kleuren, zodat een volgende monteur direct ziet wat wat is: bruin = L1, zwart = L2, grijs = L3, blauw = nul (N) en geel-groen = aarde (PE). Geel-groen gebruik je nooit voor iets anders. Kies de kabel op de plek: VD-draad (los) alleen in buis of kanaal, YMvK of XMvK als vaste kabel in muur, vloer of buiten.",
+      "eis": "Bruin L1, zwart L2, grijs L3, blauw N, geel-groen PE; VD-draad alleen in buis/kanaal; YMvK/XMvK als losse of ingegraven kabel.",
+      "trefwoorden": ["draadkleuren", "kleuren", "bruin", "zwart", "grijs", "blauw", "geel-groen", "l1", "pe", "vd-draad", "ymvk", "xmvk", "kabel", "kabelkeuze"]
+    },
+    {
+      "id": "n1010_aanhaal", "norm": "NEN 1010", "rubriek": "Rubriek 52 – Verbindingen", "groep": "nen1010", "bijzonder": false,
+      "titel": "Aanhaalmomenten en verbindingen",
+      "betekenis": "Een losse klem wordt warm en kan brand veroorzaken. Draai klemmen aan met het aanhaalmoment uit het fabrikantvoorschrift (liefst met een momentschroevendraaier) en trek na de montage even licht aan de draad. Gebruik adereindhulzen op soepele draad. Maak verbindingen alleen op plekken die bereikbaar blijven: een lasdoos mag nooit onder het stucwerk verdwijnen.",
+      "eis": "Aanhaalmoment volgens de fabrikant (bijv. 1,2–2,0 Nm voor automaten); lasdozen en verbindingen blijven bereikbaar.",
+      "trefwoorden": ["aanhaalmoment", "momentschroevendraaier", "klem", "klemmen", "nm", "verbinding", "lasdoos", "wago", "adereindhuls", "los", "warm", "brand"]
+    },
+    {
+      "id": "n1010_aarding", "norm": "NEN 1010", "rubriek": "Rubriek 54 – Aarding en vereffening", "groep": "nen1010", "bijzonder": false,
+      "titel": "Aarding en vereffening (HAR en CAP)",
+      "betekenis": "Alle metalen delen die iemand kan aanraken (leidingen, constructies, kasten) worden met elkaar en met de aarde verbonden. Dat gebeurt op de hoofdaardrail (HAR) en, waar nodig, met aanvullende potentiaalvereffening (CAP), bijvoorbeeld in de badkamer. Zo ontstaat er geen gevaarlijk spanningsverschil tussen twee metalen delen.",
+      "eis": "Vereffeningsleiding minimaal 4 mm² (geel-groen) naar de HAR/CAP; doorgangsweerstand < 1 Ω (meet met ≥ 200 mA).",
+      "trefwoorden": ["aarding", "vereffening", "har", "cap", "potentiaalvereffening", "hoofdaardrail", "metalen leidingen", "gasleiding", "waterleiding", "aardrail", "4 mm"]
+    },
+    {
+      "id": "n1010_badkamer", "norm": "NEN 1010", "rubriek": "Rubriek 701 – Badkamer en doucheruimte", "groep": "nen1010", "bijzonder": true,
+      "titel": "Badkamer en doucheruimte: zones 0, 1 en 2",
+      "betekenis": "Water en elektriciteit vragen om extra regels. De ruimte rond bad en douche is verdeeld in zones: zone 0 (in het bad of de douchebak), zone 1 (boven het bad/de douche tot 2,25 m) en zone 2 (60 cm daarbuiten). In elke zone moet het toestel de juiste IP-klasse hebben en wandcontactdozen mogen niet in zone 0, 1 en 2. Alle groepen staan achter een aardlek van 30 mA en metalen delen krijgen aanvullende potentiaalvereffening.",
+      "eis": "Zone 0: IPX7; zone 1: IPX5 (waar je met een straal spuit) of minimaal IPX4; zone 2: IPX4; geen WCD in zone 0, 1, 2; aardlek ≤ 30 mA; CAP aanwezig.",
+      "trefwoorden": ["badkamer", "douche", "doucheruimte", "zone", "zones", "ipx7", "ipx5", "ipx4", "ip-klasse", "cap", "701", "nat", "water", "spiegelkast"]
+    },
+    {
+      "id": "n1010_spanningsverlies", "norm": "NEN 1010", "rubriek": "Rubriek 52 – Spanningsverlies en leidinglengte", "groep": "nen1010", "bijzonder": false,
+      "titel": "Spanningsverlies en leidinglengte",
+      "betekenis": "Bij een lange kabel of veel stroom gaat er onderweg spanning verloren, waardoor lampen dimmen of apparaten niet goed werken. Reken het spanningsverlies uit bij lange leidingen (zoals naar een tuinhuis of laadpunt) en kies zo nodig een dikkere kabel.",
+      "eis": "Maximaal 3% spanningsverlies voor verlichting en maximaal 5% voor overige groepen (bij 230 V: 6,9 V resp. 11,5 V).",
+      "trefwoorden": ["spanningsverlies", "spanningsval", "leidinglengte", "kabellengte", "3%", "5%", "dikkere kabel", "tuinhuis", "laadpunt", "doorsnede"]
+    },
+    {
+      "id": "n1010_belastbaarheid", "norm": "NEN 1010", "rubriek": "Rubriek 52 en 43 – Belastbaarheid en beveiliging", "groep": "nen1010", "bijzonder": false,
+      "titel": "Kabelbelastbaarheid en keuze van de automaat",
+      "betekenis": "De automaat beschermt de kabel tegen overbelasting: de kabel moet altijd minstens zoveel stroom aankunnen als de automaat doorlaat. Een dunne kabel op een te zware automaat kan oververhit raken zonder dat de automaat valt. Let ook op bundeling en isolatie rond de kabel, die verlagen de belastbaarheid.",
+      "eis": "Richtwaarden: 1,5 mm² ↔ B10; 2,5 mm² ↔ B16; 4 mm² ↔ B25; 6 mm² ↔ B32 (bij normale legwijze, controleer bij bundeling of isolatie).",
+      "trefwoorden": ["belastbaarheid", "kabeldoorsnede", "automaat", "overbelasting", "2,5 mm", "1,5 mm", "6 mm", "b16", "b10", "b32", "oververhitting", "bundeling"]
+    },
+    {
+      "id": "n1010_ip", "norm": "NEN 1010", "rubriek": "Rubriek 51 – Externe invloeden (IP-code)", "groep": "nen1010", "bijzonder": false,
+      "titel": "IP-code en externe invloeden (vocht, stof, buiten)",
+      "betekenis": "De IP-code laat zien hoe goed een toestel bestand is tegen stof (eerste cijfer) en water (tweede cijfer). Kies materiaal dat past bij de plek: een garage of tuin vraagt om spatwaterdicht of beter, een droge woonkamer niet. Een afdichting die niet goed is aangebracht, maakt een hoge IP-klasse waardeloos.",
+      "eis": "Buiten en in vochtige ruimten minimaal IP44; waar het kan spuiten of regenen IP55 / IP65; doorvoeren afdichten.",
+      "trefwoorden": ["ip", "ip44", "ip55", "ip65", "ip-code", "stof", "water", "spatwaterdicht", "buiten", "garage", "vochtig", "kabelwartel", "afdichten"]
+    },
+    {
+      "id": "n1010_buiten", "norm": "NEN 1010", "rubriek": "Rubriek 714 en 52 – Buiteninstallaties en grondkabel", "groep": "nen1010", "bijzonder": true,
+      "titel": "Buitenverlichting, buiten-WCD en grondkabel",
+      "betekenis": "Buiten ben je afhankelijk van weer, vocht en graafwerk. Gebruik toestellen met minimaal IP44, een kabel die geschikt is voor grond (XMvK) en leg hem op een veilige diepte met een waarschuwingslint boven de kabel. Zoek vóór het graven eerst bestaande kabels en leidingen. Zet buitengroepen achter een 30 mA aardlek.",
+      "eis": "Minimaal IP44 (buiten-WCD en armaturen); grondkabel XMvK, gangbare diepte ≥ 60 cm met waarschuwingslint en zandbed; aardlek ≤ 30 mA; leg de ligging vast op tekening.",
+      "trefwoorden": ["buiten", "buitenverlichting", "tuin", "grondkabel", "xmvk", "sleuf", "diepte", "waarschuwingslint", "klic", "buiten-wcd", "tuinhuis", "714"]
+    },
+    {
+      "id": "n1010_laadpunt", "norm": "NEN 1010", "rubriek": "Rubriek 722 – Laadpunten voor elektrische voertuigen", "groep": "nen1010", "bijzonder": true,
+      "titel": "Laadpunt voor een elektrische auto",
+      "betekenis": "Een laadpunt is lange tijd zwaar belast, dus krijgt het een eigen groep met de juiste kabel en een eigen aardlek. Omdat een auto ook gelijkstroom kan lekken, is DC-lekdetectie (6 mA) of een aardlek van type B nodig. Controleer na de montage de verbindingen, het draaiveld (bij 3-fase) en laat de eerste lading even meekijken.",
+      "eis": "Eigen groep; aardlek type A met 6 mA DC-detectie (RDC-DD) of type B; aardlek ≤ 30 mA; kabel op belasting en spanningsverlies (≤ 5%) kiezen.",
+      "trefwoorden": ["laadpunt", "wallbox", "elektrische auto", "ev", "laadpaal", "722", "dc-lek", "6 ma", "type b", "rdc-dd", "eigen groep"]
+    },
+    {
+      "id": "n1010_documentatie", "norm": "NEN 1010", "rubriek": "Rubriek 61 – Documentatie en rapportage", "groep": "nen1010", "bijzonder": false,
+      "titel": "Meetprotocol, schema en groepenverklaring bij oplevering",
+      "betekenis": "Bij de oplevering hoort een dossier waarmee iemand later de installatie kan begrijpen: het meetprotocol met alle waarden en meetinstrumenten, een bijgewerkt eendraadschema en een groepenverklaring in de kast. Leg datum, naam en handtekening vast. Een installatie zonder papieren is bij een storing moeilijk veilig te herstellen.",
+      "eis": "Meetprotocol (R_PE, R_iso, aardlek, Z_s), eendraadschema, groepenverklaring, datum en naam; dossier aan de klant overhandigd.",
+      "trefwoorden": ["meetprotocol", "oplevering", "documentatie", "groepenverklaring", "eendraadschema", "dossier", "rapport", "protocol", "revisie", "schema", "handtekening"]
+    },
+    {
+      "id": "npr5310_renovatie", "norm": "NPR 5310", "rubriek": "Praktijk – Renovatie en oude bedrading", "groep": "npr5310", "bijzonder": false,
+      "titel": "Renovatie en oude bedrading (groen/rood/grijs)",
+      "betekenis": "In oude woningen vind je andere kleuren (bijv. groen, rood, grijs) en vaak geen randaarde. Ga er nooit vanuit dat een kleur de oude betekenis heeft: maak een foto vóór je iets losmaakt, meet elke ader en label hem. Ontbreekt de aarde, dan moet je die toevoegen of de groep aanpassen voordat je een randaarde-WCD plaatst.",
+      "eis": "Elke ader aantonen met meting en labelen; geen randaarde-WCD zonder aangesloten PE; brosse of verkleurde isolatie vervangen.",
+      "trefwoorden": ["renovatie", "oude bedrading", "groen", "rood", "grijs", "oude kleuren", "randaarde", "verbouwing", "bros", "foto", "oude woning", "npr 5310"]
+    },
+    {
+      "id": "npr5310_buisvulling", "norm": "NPR 5310", "rubriek": "Praktijk – Leidingaanleg in muren en vloeren", "groep": "npr5310", "bijzonder": false,
+      "titel": "Buisvulling en leidingzones in muren en vloeren",
+      "betekenis": "Leg leidingen op de afgesproken plekken, zodat iemand later weet waar hij veilig kan boren. Horizontaal liggen ze op ca. 30 cm en 105 cm boven de vloer (en direct onder het plafond), verticaal naast dozen, kozijnen en hoeken. Vul een PVC-buis niet te vol: je moet de kabel erdoor kunnen trekken en vervangen.",
+      "eis": "Installatiezones: horizontaal ca. 30 en 105 cm hoog (ook 30 cm onder plafond), verticaal ≤ 20 cm van kozijn/hoek; buisvulling maximaal 50% van de binnendoorsnede (3 draden in 16 mm).",
+      "trefwoorden": ["buisvulling", "leidingzones", "installatiezones", "zones", "buis", "pvc", "16 mm", "muur", "vloer", "horizontaal", "verticaal", "wandgoot", "frezen", "boren", "trekken"]
+    }
+  ]
+}

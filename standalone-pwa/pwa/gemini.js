@@ -1,6 +1,6 @@
 // Port van ha-bpv-addon/gemini.py: Gemini-pakket als tekst en als PDF (pdf-lib + DejaVu, volledig op het apparaat).
 import { targetFields } from "./aiimport.js";
-import { meta } from "./appdata.js";
+import { meta, nenRegels } from "./appdata.js";
 import { getFile } from "./store.js";
 import { chosenVoorbeeld } from "../static/js/voorbeelden.js";
 import { asset, lib } from "./vendor.js";
@@ -15,6 +15,23 @@ const valTxt = (v) => {
 const blank = (v) => v === null || v === undefined || v === "" || (Array.isArray(v) && !v.length);
 const dump = (o) => JSON.stringify(o, null, 1);
 const today = () => { const d = new Date(); const p = (n) => String(n).padStart(2, "0"); return `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}`; };
+
+/** Toepasselijke NEN-regels van de opdracht en van het gekozen voorbeeld, met grenswaarde, voor Gemini. */
+function nenTekst(st, task, nen) {
+  const vb = chosenVoorbeeld(st, task);
+  const regel = (r) => {
+    const v = nen[r.id] || {};
+    return `- ${r.norm} · ${r.rubriek}: ${r.titel}${r.waarom_hier ? ` (waarom hier: ${r.waarom_hier})` : ""}${v.eis ? ` | Eis: ${v.eis}` : ""}`;
+  };
+  const opdracht = (st.checklist.toepasselijke_nen || []).map(regel);
+  const voorbeeld = vb ? vb.nen_regels.map(regel) : [];
+  if (!opdracht.length && !voorbeeld.length) return [];
+  return [
+    "Verwerk deze normen inhoudelijk en natuurlijk in het verslag, maar alleen waar ze passen bij wat de student echt deed (metingen, veiligheid, beveiligingen, materiaalkeuze). Noem geen norm als er geen aanleiding voor is en verzin geen meetwaarden.",
+    "Bij deze opdracht:", ...opdracht,
+    ...(voorbeeld.length ? ["Specifiek bij het gekozen praktijkvoorbeeld:", ...voorbeeld] : []),
+  ];
+}
 
 /** Het door de student gekozen praktijkvoorbeeld als tekstregels (leeg als er geen is gekozen). */
 function praktijkvoorbeeld(st, task) {
@@ -33,7 +50,9 @@ function praktijkvoorbeeld(st, task) {
   ];
 }
 
-export function buildSections(st, task, settings) {
+const nenMap = async () => Object.fromEntries((await nenRegels().catch(() => ({ regels: [] }))).regels.map((r) => [r.id, r]));
+
+export function buildSections(st, task, settings, nen = {}) {
   const ch = task.checklist || {};
   const values = task.values || {};
   const algemeen = [
@@ -83,13 +102,13 @@ export function buildSections(st, task, settings) {
     criteria_check: [{ criterium: st.beoordelingscriteria[0], status: "voldoende", toelichting: "…" }],
   };
   const sjabloon = st.secties.map((s) => `${s.nr} ${s.titel}\n${s.tekst}`).join("\n\n");
-  return { algemeen, beantwoord, open, voorbeeldGekozen: praktijkvoorbeeld(st, task), criteria, h6: (st.h6_codes || []).join(", "),
+  return { algemeen, beantwoord, open, voorbeeldGekozen: praktijkvoorbeeld(st, task), nenNormen: nenTekst(st, task, nen), criteria, h6: (st.h6_codes || []).join(", "),
     competenties: (st.competenties_boek || []).join(", "), schema, ingevuld, fotos, voorbeeld, sjabloon };
 }
 
 export async function buildText(st, task, settings) {
   const { master_prompt: MASTER } = await meta();
-  const s = buildSections(st, task, settings);
+  const s = buildSections(st, task, settings, await nenMap());
   const fotos = s.fotos.map((f) => `- ${f.id} – ${f.label}: ${f.file ? "foto aanwezig (voeg los toe)" : "GEEN FOTO"}`
     + `${f.caption ? `; bijschrift: ${f.caption}` : ""}${f.toelichting ? `; toelichting: ${f.toelichting}` : ""}`).join("\n");
   const parts = [
@@ -98,6 +117,7 @@ export async function buildText(st, task, settings) {
     `# 2. KLUSVRAGEN – BEANTWOORD\n${s.beantwoord.join("\n\n") || "(nog niets beantwoord)"}`,
     `# 2b. NOG NIET BEANTWOORD (* = minimaal nodig)\n${s.open.join("\n") || "(alles beantwoord)"}`,
     ...(s.voorbeeldGekozen.length ? [`# 2c. GEKOZEN PRAKTIJKVOORBEELD\n${s.voorbeeldGekozen.join("\n")}`] : []),
+    ...(s.nenNormen.length ? [`# 2d. TOEPASSELIJKE NEN-REGELS\n${s.nenNormen.join("\n")}`] : []),
     `# 3. FOTO'S EN TOELICHTING\n${fotos}`,
     `# 4. BEOORDELINGSCRITERIA (BPV-boek)\n${s.criteria.join("\n")}\nH6-competenties: ${s.h6}\nCompetenties uit het boek: ${s.competenties}`,
     `# 5. AL INGEVULD (niet overschrijven)\n${s.ingevuld.join("\n") || "(nog niets)"}`,
@@ -250,7 +270,7 @@ class Layout {
 export async function buildPdf(st, task, settings) {
   const [PDFLib, fontkit, m, dv, dvb, mono] = await Promise.all([lib("PDFLib"), lib("fontkit"), meta(),
     asset("./fonts/DejaVuSans.ttf"), asset("./fonts/DejaVuSans-Bold.ttf"), asset("./fonts/DejaVuSansMono.ttf")]);
-  const s = buildSections(st, task, settings);
+  const s = buildSections(st, task, settings, await nenMap());
   const doc = await PDFLib.PDFDocument.create();
   doc.registerFontkit(fontkit);
   doc.setTitle(`${st.id} voor Gemini`);
@@ -287,6 +307,10 @@ export async function buildPdf(st, task, settings) {
   if (s.voorbeeldGekozen.length) {
     pdf.heading("2c. Gekozen praktijkvoorbeeld", 11);
     pdf.p(s.voorbeeldGekozen.join("\n"));
+  }
+  if (s.nenNormen.length) {
+    pdf.heading("2d. Toepasselijke NEN-regels", 11);
+    pdf.p(s.nenNormen.join("\n"));
   }
   pdf.heading("4. Beoordelingscriteria (BPV-boek) en competenties");
   pdf.p(s.criteria.join("\n"));

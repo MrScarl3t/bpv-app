@@ -1,6 +1,7 @@
 // Werkvloer-blok bovenaan elke opdracht: keuzelijst met 5 praktijkvoorbeelden. De stap-voor-stap guide is standaard
 // ingeklapt en verschijnt alleen na een klik op de guide-knop.
 import { h, toast } from "./dom.js";
+import { nenBlock } from "./nen.js";
 
 export const voorbeeldKey = (st) => `${st.id.toLowerCase()}_voorbeeld`;
 
@@ -17,6 +18,7 @@ function guideBody(vb) {
   return [
     h("h4", {}, "🎯 Situatie en doel"),
     h("p", {}, vb.situatie_en_doel),
+    nenBlock(vb.nen_regels, { kop: "📐 Toepasselijke NEN-regels voor deze klus" }),
     h("h4", {}, "🧰 Ideale setup (voorbereiding vóór je begint)"),
     h("div", { class: "vb-setup" },
       h("div", {}, h("strong", {}, "📏 Gereedschap & meetinstrumenten"), list(setup.gereedschap)),
@@ -24,9 +26,12 @@ function guideBody(vb) {
       h("div", {}, h("strong", {}, "🦺 Documenten & PBM's"), list(setup.documenten_pbm))),
     h("h4", {}, "🪜 Stappenplan"),
     h("ol", { class: "vb-steps" }, vb.stappenplan.map((s) =>
-      h("li", {}, h("strong", {}, `Stap ${s.stap} — ${s.titel}`), h("p", {}, s.tekst)))),
+      h("li", {}, h("strong", {}, `Stap ${s.stap} — ${s.titel}`), h("p", {}, s.tekst),
+        s.tip ? h("p", { class: "vb-tip small" }, `💡 Tip: ${s.tip}`) : null))),
     h("h4", {}, "📸 Foto-checklist"),
     h("ol", { class: "vb-list" }, vb.foto_checklist.map((x) => h("li", {}, x))),
+    h("h4", {}, "💡 Kleine praktijktips (van ervaren monteurs)"),
+    h("ul", { class: "vb-list vb-tips" }, (vb.praktijktips || []).map((x) => h("li", {}, x))),
   ];
 }
 
@@ -81,5 +86,6 @@ export function voorbeeldenCard(ctx, { onFilled } = {}) {
   return h("section", { class: "card voorbeeld-card" },
     h("h3", {}, "💡 Praktijkvoorbeeld & stap-voor-stap guide"),
     h("p", { class: "small muted" }, "Kies een voorbeeld dat bij jouw klus past. De guide blijft dicht tot je hem zelf opent."),
+    nenBlock(st.checklist.toepasselijke_nen),
     select, actions, guide);
 }

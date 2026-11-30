@@ -4,6 +4,7 @@ import { h, toast, confirmTwoStep } from "./dom.js";
 import { taskResetCard } from "./reset.js";
 import { renderWerkvloer } from "./werkvloer.js";
 import { TASK_ICON, STATUS_ICON } from "./icons.js";
+import { NEN_HASH, nenView } from "./nen.js";
 import { renderVerslag } from "./verslag.js";
 import { showCompleteDialog } from "./complete.js";
 import { taskProgress, taskStatus, vragenProgress } from "./progress.js";
@@ -13,7 +14,7 @@ const app = document.getElementById("app");
 // opstartscherm) en het pad van het dashboard. Zonder host (add-on) blijft alles zoals het was.
 const host = api.host || null;
 const DASH = host ? host.dashboard : "#/";
-const state = { schema: null, settings: {}, progress: { tasks: {} }, celebrated: new Set(), ai: { beschikbaar: false }, meta: {} };
+const state = { vanHash: "", schema: null, settings: {}, progress: { tasks: {} }, celebrated: new Set(), ai: { beschikbaar: false }, meta: {} };
 
 const SETTINGS_FIELDS = [
   ["student_naam", "Naam student"], ["ov_nummer", "OV-nummer"], ["klas", "Klas"],
@@ -112,6 +113,7 @@ function topbar(title, { back, backLabel } = {}) {
     h("span", { id: "save-ind", class: "save-ind" }),
     h("button", { id: "theme-btn", class: "icon-btn", type: "button", "aria-label": "Thema",
       onclick: () => applyTheme(THEMES[(THEMES.indexOf(localStorage.getItem("bpv-theme") || "auto") + 1) % 3]) }),
+    h("a", { class: "icon-btn", href: NEN_HASH, "aria-label": "NEN-zoeker", title: "NEN-zoeker" }, "📚"),
     h("a", { class: "icon-btn", href: "#/instellingen", "aria-label": "Instellingen" }, "⚙️"));
 }
 
@@ -239,9 +241,10 @@ function renderTask(id, tab) {
     api.putJSON(`./api/task/${id}`, { ...pre, prefill: true }).catch(() => ctx.save(pre));
   }
 
-  const tabs = h("nav", { class: "tabs" },
+  const tabs = h("nav", { class: "tabs tabs-3" },
     h("a", { class: `tab ${tab === "werkvloer" ? "active" : ""}`, href: `#/task/${id}/werkvloer` }, "🔧 Werkvloer"),
-    h("a", { class: `tab ${tab === "verslag" ? "active" : ""}`, href: `#/task/${id}/verslag` }, "📝 Verslag"));
+    h("a", { class: `tab ${tab === "verslag" ? "active" : ""}`, href: `#/task/${id}/verslag` }, "📝 Verslag"),
+    h("a", { class: "tab", href: NEN_HASH }, "📚 NEN-zoeker"));
 
   app.replaceChildren(
     topbar(`${st.id} · ${st.korte_titel}`, { back: DASH }),
@@ -263,13 +266,24 @@ function renderTask(id, tab) {
   window.scrollTo(0, 0);
 }
 
+async function renderNen(focus) {
+  const regels = (await api.getJSON("./api/nen")).regels;
+  app.replaceChildren(
+    topbar("📚 NEN-zoeker", { back: state.vanHash || DASH, backLabel: "← Terug" }),
+    h("main", { class: "container" }, nenView(regels, { focus }), versionFooter()));
+  applyTheme(localStorage.getItem("bpv-theme") || "auto");
+  if (!focus) window.scrollTo(0, 0);
+}
+
 // ---------------- router ----------------
 async function route() {
   for (const id of Object.keys(saveState.pending)) await flush(id);
   const hash = location.hash || "#/";
   if (host && (await host.route(hash, { app, reload: loadAll, route }))) return;
+  if (!hash.startsWith(NEN_HASH)) state.vanHash = hash;  // waar de NEN-zoeker naar terugkeert
   const m = hash.match(/^#\/task\/(O\d+)\/(werkvloer|verslag)/);
-  if (m) renderTask(m[1], m[2]);
+  if (hash.startsWith(NEN_HASH)) await renderNen(hash.split("/")[2] || "");
+  else if (m) renderTask(m[1], m[2]);
   else if (hash.startsWith("#/instellingen")) renderSettings();
   else renderDashboard();
 }
