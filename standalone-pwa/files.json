@@ -1,7 +1,7 @@
 {
  "app": "bpv-elektro-pwa",
- "versie": "1.4.3-pwa",
- "build": "ae44c2ac361acdf6",
+ "versie": "1.4.4-pwa",
+ "build": "cd3443cea380145f",
  "files": [
   {
    "path": "data/BPV-Elektro-CA.crt",
@@ -21,12 +21,12 @@
   {
    "path": "data/bpv_schema.json",
    "size": 547343,
-   "sha256": "2cf2f83577794477b5a3cd163c14866d73b0332c29bf6f68fedf5e3326f14b0c"
+   "sha256": "4fcf4214a298ddd2010fc5020cb8c94b73a2fe1a6c27b51df3c6f6099a6a9794"
   },
   {
    "path": "data/meta.json",
    "size": 3451,
-   "sha256": "83e60d097ff9ab2cdb19c6e332ffa46a726373dc85d407ff9b6895cc6d61c013"
+   "sha256": "1b7cb69d8553bf17ec54988b5a0f60d8622c74e330f6ec84345a2e0179c59c6b"
   },
   {
    "path": "fonts/DejaVuSans-Bold.ttf",
@@ -90,8 +90,8 @@
   },
   {
    "path": "pwa/appdata.js",
-   "size": 3891,
-   "sha256": "fe475bc2d5b84e165fb65ea9583077d26a9f95a430cbc4b8ef87c2042a5a3e39"
+   "size": 3846,
+   "sha256": "05eb8a3b2b1ac3a921999c173754a9c366dfe1fffdc3e5617b0d6473dcda3626"
   },
   {
    "path": "pwa/backup.js",
@@ -160,8 +160,8 @@
   },
   {
    "path": "static/js/api.js",
-   "size": 197,
-   "sha256": "19979bec0d34c24d2a2e111280e43ad41cd75d30d145f266495a82c60f4d0779"
+   "size": 133,
+   "sha256": "c0ab87f97acd900cbc3d57953303390c23a80f8c7153aed3455e13204403c1e3"
   },
   {
    "path": "static/js/complete.js",
@@ -249,5 +249,5 @@
    "sha256": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780"
   }
  ],
- "sig": "mfnNHOmZL1hCumr6bO9VaRyWkbvzNToTWtOuzrL/zsapnPcXqrbEnAhhYRyR8u5AhBGE/FQ45kOhUv6UogZk8g=="
+ "sig": "K7EuG4+wZM9TRpA/1C7u0LDlu3JEkr07NlBSlHiBnKke8B4v4LHYLCU7I2xc0KOOTuQRgfqfTbgRs7aOhy+D4A=="
 }

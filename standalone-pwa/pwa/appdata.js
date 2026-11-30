@@ -1,4 +1,4 @@
-// Statische app-data (door app/tools/build_pwa.py gegenereerd uit dezelfde bronnen als de add-on) + boekjes-catalogus.
+// Statische app-data (door app/tools/build_pwa.py gegenereerd uit app/data) + boekjes-catalogus.
 import * as db from "./db.js";
 
 const cache = {};
@@ -10,7 +10,7 @@ function json(path) {
   return cache[path];
 }
 
-/** { versie, master_prompt } – master_prompt komt letterlijk uit ha-bpv-addon/gemini.py (MASTER_PROMPT). */
+/** { versie, master_prompt } – master_prompt komt uit app/data/master_prompt.txt. */
 export const meta = () => json("./data/meta.json");
 /** { repo, branch } – bij de build gedetecteerde GitHub-repo (nooit een token). */
 export const appConfig = () => json("./data/app_config.json").catch(() => ({ repo: "", branch: "main" }));

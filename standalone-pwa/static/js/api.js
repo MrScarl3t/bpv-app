@@ -1,3 +1,2 @@
-// GEGENEREERD door app/tools/build_pwa.py – niet wijzigen.
-// De PWA gebruikt dezelfde UI; alleen de API draait lokaal (IndexedDB) i.p.v. via de add-on-server.
+// De UI (static/) roept ./api.js aan; in de PWA draait de API lokaal op het apparaat (IndexedDB).
 export * from "../../pwa/api.js";
