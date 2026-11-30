@@ -69,7 +69,7 @@ async function renderOnboarding(ctx) {
   function step1() {
     const form = h("form", { class: "card form" },
       h("div", { class: "small muted" }, "Stap 1 van 2"),
-      h("h1", {}, "Wie ben je?"),
+      h("h1", {}, "👷 Wie ben je?"),
       PROFILE_FIELDS.map(([k, label, ph]) => h("label", { class: "field" }, h("span", { class: "field-label" }, label),
         h("input", { class: "input", name: k, value: data[k] || "", placeholder: ph, required: k === "student_naam", autocomplete: "off" }))),
       h("button", { class: "btn btn-primary block", type: "submit" }, "Volgende →"));
@@ -118,7 +118,7 @@ async function renderOnboarding(ctx) {
     screen(2,
       h("section", { class: "card" },
         h("div", { class: "small muted" }, "Stap 2 van 2"),
-        h("h1", {}, "Kies je BPV-boekje(s)"),
+        h("h1", {}, "📚 Kies je BPV-boekje(s)"),
         h("p", { class: "small muted" }, "Vink één of meer boekjes aan. Je kunt later altijd extra boekjes toevoegen."),
         picks),
       h("details", { class: "card" },
@@ -128,7 +128,7 @@ async function renderOnboarding(ctx) {
         git.els),
       h("div", { class: "grid2" },
         h("button", { class: "btn btn-ghost", type: "button", onclick: step1 }, "← Terug"),
-        h("button", { class: "btn btn-primary", type: "button", onclick: start }, "Start mijn BPV")));
+        h("button", { class: "btn btn-primary", type: "button", onclick: start }, "🚀 Start mijn BPV")));
   }
 
   step1();
@@ -164,7 +164,7 @@ async function renderHome(ctx) {
         h("div", {}, h("div", { class: "profile-name" }, profile.student_naam || "Student"), sub ? h("div", { class: "small muted" }, sub) : null),
         h("a", { class: "btn btn-ghost small", href: "#/instellingen" }, "⚙️ Instellingen")),
       cards,
-      h("a", { class: "btn btn-secondary block", href: "#/toevoegen" }, "+ BPV-boekje toevoegen"),
+      h("a", { class: "btn btn-secondary block", href: "#/toevoegen" }, "➕ BPV-boekje toevoegen"),
       h("button", { class: "btn btn-ghost block", type: "button", onclick: scanAndApply }, "📷 Scan update-QR"),
       h("a", { class: "btn btn-ghost block", href: SHARE_HASH }, "📱 Deel app & QR"),
       await footer()));
@@ -225,12 +225,12 @@ async function renderAdd(ctx) {
   ctx.app.replaceChildren(topbar("BPV-boekje toevoegen", { back: "#/" }),
     h("main", { class: "container" },
       h("section", { class: "card" },
-        h("h2", {}, "Kies uit de lijst"),
+        h("h2", {}, "📚 Kies uit de lijst"),
         h("p", { class: "small muted" }, all.every((b) => chosen[b.id])
           ? "Alle boekjes uit de lijst staan al bij jou. Een ander boekje? Voeg hieronder een .json toe."
           : "Tik op een of meer boekjes en druk op Toevoegen."),
         list, addBtn),
-      h("h2", {}, "Nieuw boekje (.json)"),
+      h("h2", {}, "🆕 Nieuw boekje (.json)"),
       h("section", { class: "card" },
         h("p", { class: "small muted" }, "Een boekje_schema.json in dezelfde indeling als data/bpv_schema.json, met \"boekje\": { \"id\", \"titel\", \"crebo\" }."),
         h("button", { class: "btn btn-secondary block", type: "button", onclick: () => file.click() }, "📂 Boekje (.json) kiezen"), file),

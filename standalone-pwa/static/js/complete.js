@@ -21,7 +21,7 @@ export function showCompleteDialog(ctx) {
 
   const dialog = h("div", { class: "modal", role: "dialog", "aria-modal": "true" },
     h("div", { class: "modal-icon" }, "🎉"),
-    h("h2", {}, "Opdracht compleet!"),
+    h("h2", {}, "🎉 Opdracht compleet!"),
     h("p", {}, `${id} – ${ctx.schemaTask.korte_titel} is opgeslagen in Home Assistant. Ook opslaan op je telefoon?`),
     btn("btn-primary", "📄 Opslaan als Word (.docx) op apparaat", async () => {
       await ctx.save({ status: "klaar" }, true);

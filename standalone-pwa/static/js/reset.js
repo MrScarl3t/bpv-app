@@ -51,7 +51,7 @@ export function blockResetButton(ctx, { naam, values = [], checklist = [], after
 
 export function taskResetCard(ctx, after) {
   return h("div", { class: "card danger-zone" },
-    h("h3", {}, "Opdracht resetten"),
+    h("h3", {}, "🔄 Opdracht resetten"),
     h("p", { class: "small muted" }, "Zet de hele opdracht terug naar leeg. Er wordt eerst automatisch een backup gemaakt."),
     h("button", {
       class: "btn btn-ghost block danger", type: "button",

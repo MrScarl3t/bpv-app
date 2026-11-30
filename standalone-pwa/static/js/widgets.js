@@ -149,7 +149,7 @@ export function signatureWidget(field, ctx, label) {
       h("div", { class: "muted small" }, hint),
       canvas,
       h("div", { class: "row gap" },
-        h("button", { class: "btn btn-ghost", type: "button", onclick: () => pad.clear() }, "Wissen"),
+        h("button", { class: "btn btn-ghost", type: "button", onclick: () => pad.clear() }, "🧹 Wissen"),
         h("button", {
           class: "btn btn-primary", type: "button",
           onclick: async () => {

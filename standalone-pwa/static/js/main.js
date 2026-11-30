@@ -3,6 +3,7 @@ import * as api from "./api.js";
 import { h, toast, confirmTwoStep } from "./dom.js";
 import { taskResetCard } from "./reset.js";
 import { renderWerkvloer } from "./werkvloer.js";
+import { TASK_ICON, STATUS_ICON } from "./icons.js";
 import { renderVerslag } from "./verslag.js";
 import { showCompleteDialog } from "./complete.js";
 import { taskProgress, taskStatus, vragenProgress } from "./progress.js";
@@ -151,7 +152,7 @@ function renderDashboard() {
       h("section", { class: "card hero" },
         h("div", { class: "row between" },
           h("div", {}, h("div", { class: "small muted" }, state.settings.student_naam || "Stel je naam in via ⚙️"),
-            h("h1", {}, "Totale voortgang")),
+            h("h1", {}, "📊 Totale voortgang")),
           h("div", { class: "big-pct" }, `${total}%`)),
         progressBar(total),
         h("div", { class: "small muted" }, `${klaar} van ${cards.length} onderdelen klaar`),
@@ -159,15 +160,15 @@ function renderDashboard() {
           h("button", { class: "btn btn-primary", type: "button",
             onclick: () => api.downloadBlob("./api/export/all/docx", "", { share: true }) }, "📄 Volledig verslag (.docx)"),
           h("button", { class: "btn btn-secondary", type: "button",
-            onclick: () => api.downloadBlob("./api/export/backup/zip", "", { share: true }) }, "🗜️ Backup (.zip)")),
-        h("button", { class: "btn btn-ghost small", type: "button", onclick: () => importInput.click() }, "↩︎ Backup herstellen"),
+            onclick: () => api.downloadBlob("./api/export/backup/zip", "", { share: true }) }, "📦 Backup (.zip)")),
+        h("button", { class: "btn btn-ghost small", type: "button", onclick: () => importInput.click() }, "📦 Backup herstellen"),
         importInput),
       h("section", { class: "cards" }, cards.map(({ st, p, s }) =>
         h("a", { class: `card task-card status-${s.key}`, href: `#/task/${st.id}/werkvloer` },
           h("div", { class: "row between" },
             h("span", { class: "task-id" }, st.id),
-            h("span", { class: `chip chip-${s.key}` }, s.label)),
-          h("div", { class: "task-title" }, st.korte_titel),
+            h("span", { class: `chip chip-${s.key}` }, `${STATUS_ICON[s.key]} ${s.label}`)),
+          h("div", { class: "task-title" }, `${TASK_ICON[st.nr] || "📋"} ${st.korte_titel}`),
           h("div", { class: "small muted" }, `${st.code} · p${st.boek_paginas}`),
           progressBar(p.pct),
           h("div", { class: "small muted" }, `Verslag ${p.pct}% · klusvragen ${vragenProgress(st, state.progress.tasks[st.id]).filled}/${vragenProgress(st, state.progress.tasks[st.id]).required}`)))), versionFooter()));
@@ -180,7 +181,7 @@ function renderSettings() {
     form.append(h("label", { class: "field" }, h("span", { class: "field-label" }, label),
       h("input", { class: "input", name: key, value: state.settings[key] || "" })));
   }
-  form.append(h("button", { class: "btn btn-primary block", type: "submit" }, "Opslaan"));
+  form.append(h("button", { class: "btn btn-primary block", type: "submit" }, "💾 Opslaan"));
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const body = Object.fromEntries(new FormData(form).entries());
@@ -247,11 +248,11 @@ function renderTask(id, tab) {
     h("main", { class: "container" },
       h("section", { class: "card" },
         h("div", { class: "small muted" }, `${st.code} · BPV-boek p${st.boek_paginas}`),
-        h("h1", { class: "task-h1" }, st.titel),
+        h("h1", { class: "task-h1" }, `${TASK_ICON[st.nr] || "📋"} ${st.titel}`),
         bar, pctLabel,
         h("div", { class: "grid2" },
           h("button", { class: "btn btn-primary", type: "button",
-            onclick: async () => { await ctx.save({ status: "klaar" }, true); showCompleteDialog(ctx); } }, "✔ Markeer als klaar"),
+            onclick: async () => { await ctx.save({ status: "klaar" }, true); showCompleteDialog(ctx); } }, "✅ Markeer als klaar"),
           h("button", { class: "btn btn-secondary", type: "button",
             onclick: async () => { await flush(id); api.downloadBlob(`./api/export/task/${id}/docx`, "", { share: true }); } }, "📄 Word (.docx)"))),
       tabs, content, taskResetCard(ctx, () => renderTask(id, tab)), versionFooter()));
@@ -298,6 +299,6 @@ document.addEventListener("visibilitychange", () => {
   } catch (err) {
     app.replaceChildren(h("main", { class: "container" }, h("div", { class: "card" },
       h("h1", {}, "Kan gegevens niet laden"), h("p", {}, err.message),
-      h("button", { class: "btn btn-primary", onclick: () => location.reload() }, "Opnieuw proberen"))));
+      h("button", { class: "btn btn-primary", onclick: () => location.reload() }, "🔄 Opnieuw proberen"))));
   }
 })();

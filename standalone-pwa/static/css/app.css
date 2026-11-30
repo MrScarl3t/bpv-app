@@ -182,3 +182,15 @@ details.paste textarea { margin: 6px 0; font-family: ui-monospace, Consolas, mon
 .small-chip.on { background: var(--secondary); color: var(--secondary-text); border-color: var(--secondary); opacity: .8; }
 .btn-danger { background: var(--danger); color: #fff; }
 .danger-zone { border-color: rgba(198, 40, 40, .35); }
+
+/* Praktijkvoorbeelden + stap-voor-stap guide (werkvloer) */
+.voorbeeld-card { border-left: 5px solid var(--accent); }
+.vb-actions { margin: 10px 0 0; }
+.vb-actions .btn { flex: 1 1 220px; }
+.vb-guide { margin-top: 12px; padding-top: 4px; border-top: 1px dashed var(--border); }
+.vb-guide[hidden], .vb-actions[hidden] { display: none; }
+.vb-guide h4 { margin: 14px 0 6px; }
+.vb-setup { display: grid; gap: 10px; }
+.vb-list, .vb-steps { margin: 4px 0 0; padding-left: 20px; }
+.vb-steps li { margin: 8px 0; }
+.vb-steps li p { margin: 2px 0 0; }

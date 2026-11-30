@@ -2,6 +2,7 @@
 import { targetFields } from "./aiimport.js";
 import { meta } from "./appdata.js";
 import { getFile } from "./store.js";
+import { chosenVoorbeeld } from "../static/js/voorbeelden.js";
 import { asset, lib } from "./vendor.js";
 
 const valTxt = (v) => {
@@ -14,6 +15,23 @@ const valTxt = (v) => {
 const blank = (v) => v === null || v === undefined || v === "" || (Array.isArray(v) && !v.length);
 const dump = (o) => JSON.stringify(o, null, 1);
 const today = () => { const d = new Date(); const p = (n) => String(n).padStart(2, "0"); return `${p(d.getDate())}-${p(d.getMonth() + 1)}-${d.getFullYear()}`; };
+
+/** Het door de student gekozen praktijkvoorbeeld als tekstregels (leeg als er geen is gekozen). */
+function praktijkvoorbeeld(st, task) {
+  const vb = chosenVoorbeeld(st, task);
+  if (!vb) return [];
+  const s = vb.ideale_setup;
+  return [
+    "Dit voorbeeld koos de student als richtlijn voor aanpak en vakwoorden. Gebruik alleen details die ook in de klusvragen, foto's of ingevulde velden staan; verzin geen meetwaarden.",
+    `Voorbeeld: ${vb.titel}`,
+    `Situatie en doel: ${vb.situatie_en_doel}`,
+    `Gereedschap & meetinstrumenten: ${s.gereedschap.join("; ")}`,
+    `Materialen & componenten: ${s.materialen.join("; ")}`,
+    `Documenten & PBM's: ${s.documenten_pbm.join("; ")}`,
+    "Stappenplan:", ...vb.stappenplan.map((x) => `${x.stap}. ${x.titel}: ${x.tekst}`),
+    "Foto-checklist:", ...vb.foto_checklist.map((x) => `- ${x}`),
+  ];
+}
 
 export function buildSections(st, task, settings) {
   const ch = task.checklist || {};
@@ -65,7 +83,7 @@ export function buildSections(st, task, settings) {
     criteria_check: [{ criterium: st.beoordelingscriteria[0], status: "voldoende", toelichting: "…" }],
   };
   const sjabloon = st.secties.map((s) => `${s.nr} ${s.titel}\n${s.tekst}`).join("\n\n");
-  return { algemeen, beantwoord, open, criteria, h6: (st.h6_codes || []).join(", "),
+  return { algemeen, beantwoord, open, voorbeeldGekozen: praktijkvoorbeeld(st, task), criteria, h6: (st.h6_codes || []).join(", "),
     competenties: (st.competenties_boek || []).join(", "), schema, ingevuld, fotos, voorbeeld, sjabloon };
 }
 
@@ -79,6 +97,7 @@ export async function buildText(st, task, settings) {
     `# 1. ALGEMENE GEGEVENS\n${s.algemeen.join("\n")}`,
     `# 2. KLUSVRAGEN – BEANTWOORD\n${s.beantwoord.join("\n\n") || "(nog niets beantwoord)"}`,
     `# 2b. NOG NIET BEANTWOORD (* = minimaal nodig)\n${s.open.join("\n") || "(alles beantwoord)"}`,
+    ...(s.voorbeeldGekozen.length ? [`# 2c. GEKOZEN PRAKTIJKVOORBEELD\n${s.voorbeeldGekozen.join("\n")}`] : []),
     `# 3. FOTO'S EN TOELICHTING\n${fotos}`,
     `# 4. BEOORDELINGSCRITERIA (BPV-boek)\n${s.criteria.join("\n")}\nH6-competenties: ${s.h6}\nCompetenties uit het boek: ${s.competenties}`,
     `# 5. AL INGEVULD (niet overschrijven)\n${s.ingevuld.join("\n") || "(nog niets)"}`,
@@ -264,6 +283,10 @@ export async function buildPdf(st, task, settings) {
   if (s.open.length) {
     pdf.heading("2b. Nog niet beantwoord (* = minimaal nodig)", 11);
     pdf.p(s.open.join("\n"));
+  }
+  if (s.voorbeeldGekozen.length) {
+    pdf.heading("2c. Gekozen praktijkvoorbeeld", 11);
+    pdf.p(s.voorbeeldGekozen.join("\n"));
   }
   pdf.heading("4. Beoordelingscriteria (BPV-boek) en competenties");
   pdf.p(s.criteria.join("\n"));

@@ -161,7 +161,7 @@ function showTextModal(text) {
   const ta = h("textarea", { class: "input", rows: 12, readonly: true });
   ta.value = text;
   const back = h("div", { class: "modal-backdrop", onclick: (e) => { if (e.target === back) back.remove(); } },
-    h("div", { class: "modal" }, h("h2", {}, "Tekst-prompt"),
+    h("div", { class: "modal" }, h("h2", {}, "🤖 Tekst-prompt"),
       h("p", { class: "small muted" }, "Kopiëren lukte niet automatisch. Houd de tekst ingedrukt → Alles selecteren → Kopiëren."),
       ta, h("button", { class: "btn btn-primary block", type: "button", onclick: () => back.remove() }, "Sluiten")));
   document.body.append(back);

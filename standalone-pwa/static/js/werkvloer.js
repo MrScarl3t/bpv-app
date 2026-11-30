@@ -3,6 +3,7 @@ import { h, autosize, isEmptyValue } from "./dom.js";
 import { photoWidget, signatureWidget, chips } from "./widgets.js";
 import { vragenProgress } from "./progress.js";
 import { resetButton, blockResetButton } from "./reset.js";
+import { voorbeeldenCard } from "./voorbeelden.js";
 
 function vraagWidget(q, ctx) {
   const wrap = h("div", { class: "vraag" });
@@ -68,8 +69,12 @@ export function renderWerkvloer(container, ctx) {
   const rerender = () => renderWerkvloer(container, ctx);
 
   container.append(h("div", { class: "card banner" },
-    h("div", { class: "small muted" }, "Welke klus pakken?"),
+    h("div", { class: "small muted" }, "🎯 Welke klus pakken?"),
     h("div", { class: "banner-text" }, ch.klus_pakken)));
+
+  // Praktijkvoorbeelden: bovenaan, direct boven de klusvragen
+  const vbCard = voorbeeldenCard(ctx, { onFilled: rerender });
+  if (vbCard) container.append(vbCard);
 
   // Foto's
   const photos = h("div", { class: "card" }, h("h3", {}, `📷 Foto's (${ch.fotos.length})`));
