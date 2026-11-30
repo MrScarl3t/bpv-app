@@ -3,6 +3,8 @@
 //   - privé GitHub-repo: bij het opstarten één GET naar api.github.com (alleen als de koppeling is opgeslagen),
 //     of direct na het scannen van de Koppel-QR ("bpv-git-setup"). Token blijft lokaal (IndexedDB), nooit in backups.
 //   - lokale pc op hetzelfde wifi: Update-QR https://<lan-ip>:8443/?auto_update=1 (show_update_qr.py), geen internet nodig.
+//   - app-pakket (.zip) van een andere telefoon of uit dist/: alleen met een geldige handtekening op files.json
+//     (publieke sleutel uit de nu geïnstalleerde data/app_config.json; build_pwa.sign_manifest).
 import { confirmTwoStep, h, toast } from "../static/js/dom.js";
 import { appConfig } from "./appdata.js";
 import { backupName, exportZip, importZip } from "./backup.js";
@@ -10,6 +12,7 @@ import * as db from "./db.js";
 import { scanQr } from "./qrscan.js";
 import { saveBlob } from "./share.js";
 import { addSnapshot, getQuickstart, listSnapshots, stamp } from "./store.js";
+import { lib } from "./vendor.js";
 
 export const CACHE = "bpv-app"; // gelijk houden met sw.js
 const PREFIX = "standalone-pwa";
@@ -21,8 +24,9 @@ const PATH_RE = /^(?!.*\.\.)(?!\/)[A-Za-z0-9_.\-/]+$/;
 const MIME = {
   html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8",
   json: "application/json; charset=utf-8", webmanifest: "application/manifest+json", png: "image/png",
-  svg: "image/svg+xml", ttf: "font/ttf", txt: "text/plain; charset=utf-8",
+  svg: "image/svg+xml", ttf: "font/ttf", txt: "text/plain; charset=utf-8", crt: "application/x-x509-ca-cert",
 };
+const MAX_PACKAGE = 64 * 1024 * 1024;
 const mime = (p) => MIME[p.split(".").pop().toLowerCase()] || "application/octet-stream";
 const encPath = (p) => p.split("/").map(encodeURIComponent).join("/");
 
@@ -87,6 +91,73 @@ const lanSource = (origin) => ({
     return res.arrayBuffer();
   },
 });
+
+// ---------------- app-pakket (.zip): delen en installeren ----------------
+/** Zelfde tekst als build_pwa.signed_message. */
+const signedMessage = (list) => new TextEncoder().encode(
+  `${[list.app, list.versie, list.build, ...list.files.map((f) => `${f.path}\t${f.size}\t${f.sha256}`)].join("\n")}\n`);
+const b64 = (s) => Uint8Array.from(atob(String(s)), (c) => c.charCodeAt(0));
+
+async function verifySigned(list) {
+  const { sign_key: pub } = await appConfig();
+  if (!pub) throw new Error("Deze app-versie kan app-pakketten niet controleren");
+  if (list.app !== "bpv-elektro-pwa" || !list.sig) throw new Error("Geen ondertekend BPV-app-pakket");
+  let ok = false;
+  try {
+    const key = await crypto.subtle.importKey("spki", b64(pub), { name: "ECDSA", namedCurve: "P-256" }, false, ["verify"]);
+    ok = await crypto.subtle.verify({ name: "ECDSA", hash: "SHA-256" }, key, b64(list.sig), signedMessage(list));
+  } catch (_) { ok = false; }
+  if (!ok) throw new Error("Handtekening van het app-pakket klopt niet");
+}
+
+/** Bron uit een .zip: files.json moet ondertekend zijn; fetchRelease controleert daarna elk bestand op sha256. */
+async function zipSource(file) {
+  if (file.size > MAX_PACKAGE) throw new Error("App-pakket is te groot");
+  const JSZip = await lib("JSZip");
+  let zip;
+  try { zip = await JSZip.loadAsync(file); } catch (_) { throw new Error("Geen geldig ZIP-bestand"); }
+  const read = async (p) => {
+    const entry = zip.file(p);
+    if (!entry) throw new Error(`${p} ontbreekt in het app-pakket`);
+    return entry.async("arraybuffer");
+  };
+  const list = parseList(await read("files.json"));
+  await verifySigned(list);
+  return { sha: null, list, file: read };
+}
+
+/** Alle actieve app-bestanden uit de Service Worker-cache als .zip (zelfde indeling als dist/bpv-app-update.zip). */
+export async function appPackage() {
+  const scope = new URL("./", location.href);
+  const cache = await caches.open(CACHE);
+  const listRes = await cache.match(new URL("files.json", scope).href);
+  if (!listRes) throw new Error("De app staat nog niet offline klaar op dit apparaat");
+  const listBuf = await listRes.arrayBuffer();
+  const list = parseList(listBuf);
+  const JSZip = await lib("JSZip");
+  const zip = new JSZip();
+  zip.file("files.json", listBuf);
+  for (const f of list.files) {
+    const r = await cache.match(new URL(f.path, scope).href);
+    if (!r) throw new Error(`${f.path} ontbreekt in de app-cache`);
+    zip.file(f.path, await r.arrayBuffer(), { createFolders: false }); // zelfde indeling als dist/bpv-app-update.zip
+  }
+  const blob = await zip.generateAsync({ type: "blob", compression: "DEFLATE", mimeType: "application/zip" });
+  return { blob, versie: String(list.versie || "").replace(/-pwa$/, "") };
+}
+
+/** Ontvangen app-pakket: controleren → bevestigen → (runUpdate) eerst .zip-back-up, dan installeren en herladen. */
+export async function installPackage(file) {
+  const source = await zipSource(file);
+  const m = modal();
+  m.fill(
+    h("div", { class: "modal-icon" }, "📦"),
+    h("h2", {}, "App-pakket installeren"),
+    h("p", {}, `BPV Elektro v${source.list.versie} (build ${source.list.build}), handtekening klopt ✓`),
+    h("p", { class: "small muted" }, "Eerst wordt automatisch een volledige back-up (.zip) van je voortgang, foto's en handtekeningen gemaakt. Daarna worden de app-bestanden vervangen en herstart de app. Je gegevens blijven staan."),
+    h("button", { class: "btn btn-primary block", type: "button", onclick: () => runUpdate(m, source) }, "Ja, back-up & installeren"),
+    h("button", { class: "btn btn-ghost block", type: "button", onclick: () => m.close() }, "Annuleren"));
+}
 
 async function sha256(buf) {
   return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", buf)), (b) => b.toString(16).padStart(2, "0")).join("");
@@ -229,6 +300,13 @@ export function parseQr(text) {
   const origin = u.searchParams.get("auto_update") === "1" ? lanOrigin(u) : null;
   if (!origin) throw new Error("Onbekende QR-code: geen BPV-update-QR");
   return { kind: "lan", origin };
+}
+
+/** Inhoud van een Koppel-QR (zelfde formaat als show_update_qr.git_setup_payload; token optioneel). */
+export function gitPayload({ repo, branch }, token = "") {
+  const o = { type: "bpv-git-setup", repo, branch: branch || "main" };
+  if (token) o.token = token;
+  return JSON.stringify(o);
 }
 
 /** Koppel-QR: token opslaan en meteen updaten. Wifi-QR: direct lokaal updaten. Beide eerst met back-up. */

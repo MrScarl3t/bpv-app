@@ -4,6 +4,7 @@ import { h, toast } from "../static/js/dom.js";
 import { taskProgress, taskStatus } from "../static/js/progress.js";
 import { boekje, boekjes, meta, parseBoekje, schemaFor } from "./appdata.js";
 import { scanQr } from "./qrscan.js";
+import { renderShareHub, SHARE_HASH } from "./sharehub.js";
 import * as store from "./store.js";
 import { getConfig, gitFields, parseQr, saveConfig, scanAndApply } from "./updater.js";
 
@@ -16,6 +17,7 @@ async function route(hash, ctx) {
   if (!(await store.getProfile()) || !(await store.getQuickstart())) { await renderOnboarding(ctx); return true; }
   if (hash === "#/" || hash === "#" || hash === "") { await renderHome(ctx); return true; }
   if (hash.startsWith("#/toevoegen")) { await renderAdd(ctx); return true; }
+  if (hash.startsWith(SHARE_HASH)) { await renderShareHub(ctx); return true; }
   return false;
 }
 
@@ -164,6 +166,7 @@ async function renderHome(ctx) {
       cards,
       h("a", { class: "btn btn-secondary block", href: "#/toevoegen" }, "+ BPV-boekje toevoegen"),
       h("button", { class: "btn btn-ghost block", type: "button", onclick: scanAndApply }, "📷 Scan update-QR"),
+      h("a", { class: "btn btn-ghost block", href: SHARE_HASH }, "📱 Deel app & QR"),
       await footer()));
   window.scrollTo(0, 0);
 }

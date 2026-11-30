@@ -1,12 +1,17 @@
 {
  "app": "bpv-elektro-pwa",
- "versie": "1.4.2-pwa",
- "build": "c438b902e307340d",
+ "versie": "1.4.3-pwa",
+ "build": "ae44c2ac361acdf6",
  "files": [
   {
+   "path": "data/BPV-Elektro-CA.crt",
+   "size": 932,
+   "sha256": "7563ec1042a310600a7d1a98e60a722df02158e657350f84e5faba54ccda81ea"
+  },
+  {
    "path": "data/app_config.json",
-   "size": 52,
-   "sha256": "133762c4bf9f7bea5847dea68e2ceec9d40976e4112c6ade6e9999f3c1539894"
+   "size": 193,
+   "sha256": "d90e4372dd7a1f7eb3da9dec36f43b7c3bb7129594cee87fb1811e5063bb392d"
   },
   {
    "path": "data/boekjes_catalogus.json",
@@ -16,12 +21,12 @@
   {
    "path": "data/bpv_schema.json",
    "size": 547343,
-   "sha256": "7af5f8e6ed61a59d9fbac86454e397668bfeb329ca4930c7713a4d860d3696ab"
+   "sha256": "2cf2f83577794477b5a3cd163c14866d73b0332c29bf6f68fedf5e3326f14b0c"
   },
   {
    "path": "data/meta.json",
    "size": 3451,
-   "sha256": "411a9508809bfa1b1691dffe8c78b00c2bbc1f3efe490eae6c87b08223064d41"
+   "sha256": "83e60d097ff9ab2cdb19c6e332ffa46a726373dc85d407ff9b6895cc6d61c013"
   },
   {
    "path": "fonts/DejaVuSans-Bold.ttf",
@@ -80,8 +85,8 @@
   },
   {
    "path": "pwa/api.js",
-   "size": 8403,
-   "sha256": "3d9ea2901c6193d0fefa131db7891b9cb5289437555ffd2cdb93e92a8cb42c13"
+   "size": 8459,
+   "sha256": "8e62f6f887178e94d85163e7e02d390fe8ac92c08cdef6693575fe350d2d31e6"
   },
   {
    "path": "pwa/appdata.js",
@@ -110,13 +115,13 @@
   },
   {
    "path": "pwa/home.js",
-   "size": 12698,
-   "sha256": "ff2848dc2cb692abda6e4815a1d5877208f69e07a24f8200ce8203df0d973bdd"
+   "size": 12925,
+   "sha256": "8ba35e2056ba3c510afee08620bf71e7a16c0858261fa963cd343e87669efd66"
   },
   {
    "path": "pwa/pwa.css",
-   "size": 1559,
-   "sha256": "95d814b44ce8696d2de557ad2cffdf9f0ba2942b17b807137a983e9c1b0994ae"
+   "size": 1785,
+   "sha256": "3d24528a353c851475418ff62a8e9a43c00d350f9bea41f8632b95719d4e7915"
   },
   {
    "path": "pwa/qrscan.js",
@@ -129,19 +134,24 @@
    "sha256": "443bbbfd9abe38b923e115df753d6479eda90232da9ee74743fb202d719e4e53"
   },
   {
+   "path": "pwa/sharehub.js",
+   "size": 6192,
+   "sha256": "ee3f5ae4eb891bd2396be81a2d6491c0b35f4a41bcbca72a9e12c43c2e1bff49"
+  },
+  {
    "path": "pwa/store.js",
    "size": 12148,
    "sha256": "e45ef93b86e80b8205d28ad85050f9826a0040fc81610450b8a74db151a74c3a"
   },
   {
    "path": "pwa/updater.js",
-   "size": 18772,
-   "sha256": "5e2d72a6b803fadb0414c2becde3ae772e68732402c291183086387378638a97"
+   "size": 23129,
+   "sha256": "5ca66da4c178cee7d9fb404c6dbab47f4df37e9055876678cb66ea1140c30b5c"
   },
   {
    "path": "pwa/vendor.js",
-   "size": 1236,
-   "sha256": "03bc73d5e04e3d9d1dd691346ced0a2d36d113d7e4323eaf85db65a69f6e2c38"
+   "size": 1307,
+   "sha256": "b65a41460beee78fffa3be6ed31c68dd7eb41c621c30bee00fbab59ca56d6fa9"
   },
   {
    "path": "static/css/app.css",
@@ -205,8 +215,8 @@
   },
   {
    "path": "vendor/LICENSES.txt",
-   "size": 47613,
-   "sha256": "248597c06912f1f54c10df22e4e9c1a46ee1dd5f63a3169c4baa3223a80aa895"
+   "size": 48872,
+   "sha256": "cd64d2a466aded86325b41d4e946473389ed0795e2ae20d551699408966717b5"
   },
   {
    "path": "vendor/docx.iife.js",
@@ -232,6 +242,12 @@
    "path": "vendor/pdf-lib.min.js",
    "size": 525099,
    "sha256": "0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f"
+  },
+  {
+   "path": "vendor/qrcode.js",
+   "size": 56694,
+   "sha256": "18ae399f81182bc9de916e9c77b195df20cc58d6f2d55a62b085a299f1bf1780"
   }
- ]
+ ],
+ "sig": "mfnNHOmZL1hCumr6bO9VaRyWkbvzNToTWtOuzrL/zsapnPcXqrbEnAhhYRyR8u5AhBGE/FQ45kOhUv6UogZk8g=="
 }

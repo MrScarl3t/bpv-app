@@ -5,6 +5,7 @@ const LIBS = {
   fontkit: ["./vendor/fontkit.umd.min.js"],
   JSZip: ["./vendor/jszip.min.js"],
   jsQR: ["./vendor/jsQR.js"],
+  qrcode: ["./vendor/qrcode.js"], // qrcode-generator (QR-codes maken)
 };
 const loading = {};
 

@@ -16,4 +16,7 @@ a.btn.block { display: flex; }
 .boekje-card .boekje-titel { font-weight: 700; line-height: 1.3; }
 .boekje-card .big-pct { font-size: 2.4rem; font-weight: 800; color: var(--primary); line-height: 1; }
 details.card summary { font-weight: 600; cursor: pointer; min-height: 32px; }
+.qr-box { display: flex; justify-content: center; margin: 10px 0; }
+.qr-canvas { width: min(100%, 280px); height: auto; image-rendering: pixelated; border-radius: 8px; }
+.qr-text { text-align: center; word-break: break-all; }
 .qr-video { display: block; width: 100%; max-height: 50vh; object-fit: cover; border-radius: 12px; background: #000; }

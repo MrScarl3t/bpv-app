@@ -9,11 +9,12 @@ import { buildPdf, buildText } from "./gemini.js";
 import { saveBlob } from "./share.js";
 import * as store from "./store.js";
 import { quickstartCard } from "./home.js";
+import { shareCard } from "./sharehub.js";
 import { boot, settingsExtra as updateSettings } from "./updater.js";
 
 const { HttpError, FIELD_RE, TASK_RE } = store;
 /** Extra blokken onder Instellingen (alleen in de PWA). */
-export const settingsExtra = () => [quickstartCard(), updateSettings()];
+export const settingsExtra = () => [quickstartCard(), shareCard(), updateSettings()];
 /** PWA-uitbreiding van main.js: opstartscherm, "Mijn BPV-boekjes" en het pad van het boekje-dashboard. */
 export { host } from "./home.js";
 
